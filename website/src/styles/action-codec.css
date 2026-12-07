@@ -1,0 +1,495 @@
+/* A continuous pose → image → action experiment, with readable working areas. */
+.action-codec {
+  margin: 72px 0 0;
+  padding-top: 26px;
+  scroll-margin-top: 110px;
+  color: #27343b;
+}
+.codec-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 28px;
+  margin-bottom: 26px;
+}
+.method-v2 .codec-heading h3 {
+  font:
+    700 clamp(29px, 2.7vw, 40px)/1.2 "Comic Neue",
+    sans-serif;
+  letter-spacing: -0.025em;
+  margin: 0;
+  color: #252c30;
+}
+.codec-heading p {
+  max-width: 950px;
+  margin: 16px 0 0;
+  font-size: 20px;
+  line-height: 1.6;
+  color: #59696d;
+}
+.codec-heading-actions {
+  flex: none;
+  padding-top: 5px;
+}
+.codec-autoplay {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 10px 19px;
+  border: 1px solid #a5c2dd;
+  border-radius: 12px;
+  background: #dceaf8;
+  color: #275f92;
+  font:
+    700 17px "Comic Neue",
+    sans-serif;
+  white-space: nowrap;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+.codec-autoplay:hover {
+  background: #c7dff3;
+  transform: translateY(-1px);
+}
+.codec-autoplay[aria-pressed="true"] {
+  background: #3479b6;
+  color: white;
+}
+.codec-playground {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.8fr) minmax(0, 2.2fr);
+  gap: 28px;
+  padding: 26px;
+  background: #eaf0f0;
+  border: 1px solid #d5e0e3;
+  border-radius: 24px;
+}
+.codec-playground > section {
+  min-width: 0;
+  position: relative;
+}
+.codec-pose-column {
+  grid-row: span 2;
+  padding-right: 24px;
+  border-right: 1px solid #c7d7de;
+}
+.codec-stage-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  min-height: 40px;
+}
+.codec-stage-title > span:first-child {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  border-radius: 50%;
+  background: #cddfeb;
+  color: #2c678e;
+  font-weight: 700;
+  font-size: 17px;
+}
+.method-v2 .codec-stage-title h4 {
+  font:
+    700 24px/1.2 "Comic Neue",
+    sans-serif;
+  color: #2b3b43;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+.codec-reset {
+  margin-left: auto;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #fff8;
+  color: #456578;
+  width: 40px;
+  height: 40px;
+  flex: none;
+}
+.codec-reset:hover {
+  background: #d1e3ed;
+  color: #245c8a;
+}
+.codec-stage-film {
+  margin-left: auto;
+  color: #54798f;
+}
+.codec-pose-scene,
+.codec-pose-loading {
+  position: relative;
+  height: 330px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #f5f7f7;
+}
+.codec-pose-scene > div:first-child {
+  position: absolute;
+  inset: 0;
+}
+.codec-pose-scene canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+.codec-pose-scene > span {
+  position: absolute;
+  bottom: 12px;
+  left: 8px;
+  right: 8px;
+  text-align: center;
+  font-size: 13px;
+  color: #496174;
+  pointer-events: none;
+}
+.codec-scene-fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  text-align: center;
+  background: #f5f7f7;
+}
+.codec-scene-fallback svg {
+  width: 85%;
+  margin: auto;
+  max-height: 250px;
+}
+.codec-scene-fallback small {
+  font-size: 14px;
+  color: #526b79;
+}
+.codec-pose-loading {
+  display: grid;
+  place-items: center;
+  color: #536b7b;
+}
+.codec-inputs {
+  min-height: 148px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+.codec-scalar {
+  display: grid;
+  grid-template-columns: 33px minmax(40px, 1fr) 76px;
+  align-items: center;
+  gap: 8px;
+  font-size: 17px;
+  font-weight: 700;
+}
+.codec-scalar > input {
+  width: 100%;
+  margin: 0;
+  accent-color: #377db5;
+  min-height: 30px;
+}
+.codec-number {
+  display: flex;
+  align-items: center;
+  background: #dce7e9;
+  border-radius: 8px;
+  padding: 7px 6px;
+  gap: 3px;
+  min-height: 40px;
+}
+.codec-number input {
+  width: 100%;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  text-align: right;
+  color: #254e70;
+  font:
+    700 16px "Comic Neue",
+    sans-serif;
+  -moz-appearance: textfield;
+}
+.codec-number input::-webkit-inner-spin-button {
+  appearance: none;
+}
+.codec-number small {
+  font-size: 13px;
+  color: #53696d;
+}
+.codec-projections {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.codec-projection {
+  margin: 0;
+  min-width: 0;
+}
+.codec-projection figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  margin-bottom: 10px;
+  font-size: 16px;
+  color: #385971;
+}
+.codec-projection figcaption span {
+  font-size: 13px;
+  color: #62747b;
+}
+.codec-patch {
+  display: block;
+  position: relative;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  aspect-ratio: 106/48;
+  background: #05032d;
+  touch-action: none;
+  cursor: crosshair;
+  box-shadow: 0 3px 9px #142d4a15;
+}
+.codec-patch canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.codec-patch svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.codec-marker-tabs {
+  grid-column: 1;
+  grid-row: 3;
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+.codec-marker-tabs button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  color: #4c636e;
+  padding: 8px 12px;
+  font:
+    700 16px "Comic Neue",
+    sans-serif;
+}
+.codec-marker-tabs button[aria-pressed="true"] {
+  background: #fff;
+  border-color: #c7d7dd;
+  color: #284b60;
+}
+.codec-marker-tabs i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: none;
+}
+.codec-packing-columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding-left: 28px;
+  text-align: center;
+  font-size: 14px;
+  color: #5a6e78;
+  margin-bottom: 5px;
+}
+.codec-packing-frame {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 4px;
+}
+.codec-packing-frame > div {
+  display: grid;
+  grid-template-rows: repeat(8, 1fr);
+  gap: 0;
+}
+.codec-packing-frame button {
+  font:
+    700 13px "Comic Neue",
+    sans-serif;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #5a6f7a;
+  border-radius: 4px;
+}
+.codec-packing-frame button[aria-pressed="true"] {
+  background: #bfd9ef;
+  color: #225f96;
+}
+.codec-packing-frame sub {
+  font-size: 10px;
+}
+.codec-packing-frame canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 7px;
+  border: 1px solid #c7cfd4;
+}
+.codec-packing p {
+  font-size: 13px;
+  text-align: center;
+  line-height: 1.5;
+  margin: 10px 0 0;
+  color: #516975;
+}
+.codec-packing p span {
+  display: block;
+}
+.codec-unit {
+  margin-left: auto;
+  font-size: 14px;
+  color: #526c78;
+}
+.codec-equals {
+  font-size: 20px;
+}
+.codec-gripper-glyph {
+  width: 38px;
+  height: 38px;
+  flex: none;
+  fill: none;
+  stroke: #3d647e;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.codec-scope-note {
+  max-width: 1120px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #586d77;
+  margin: 19px 0 0;
+}
+@media (min-width: 1600px) {
+  .codec-pose-scene {
+    height: 360px;
+  }
+}
+@media (max-width: 1180px) {
+  .codec-playground {
+    grid-template-columns: minmax(250px, 0.8fr) minmax(0, 1.6fr);
+    gap: 22px;
+    padding: 22px;
+  }
+  .codec-pose-column {
+    padding-right: 20px;
+  }
+  .codec-projections {
+    gap: 8px;
+  }
+  .codec-projection figcaption span {
+    display: none;
+  }
+  .codec-marker-tabs button {
+    padding: 6px;
+    font-size: 14px;
+  }
+  .codec-pose-scene {
+    height: 315px;
+  }
+}
+@media (max-width: 800px) {
+  .codec-heading {
+    flex-wrap: wrap;
+    gap: 13px;
+  }
+  .codec-heading p {
+    font-size: 18px;
+  }
+  .codec-playground {
+    grid-template-columns: 1fr;
+    padding: 20px;
+    gap: 26px;
+  }
+  .codec-pose-column {
+    grid-row: auto;
+    border-right: 0;
+    padding-right: 0;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 14px;
+  }
+  .codec-pose-column > .codec-stage-title {
+    grid-column: 1/-1;
+    margin: 0;
+  }
+  .codec-pose-scene,
+  .codec-pose-loading {
+    grid-column: 1;
+    grid-row: 2/4;
+    height: 300px;
+  }
+  .codec-inputs {
+    grid-column: 2;
+    align-self: start;
+  }
+}
+@media (max-width: 540px) {
+  .action-codec {
+    margin-top: 48px;
+  }
+  .codec-playground {
+    padding: 17px;
+    border-radius: 18px;
+  }
+  .codec-pose-column {
+    display: block;
+  }
+  .codec-stage-title {
+    margin-bottom: 16px !important;
+  }
+  .method-v2 .codec-stage-title h4 {
+    font-size: 22px;
+  }
+  .codec-pose-scene,
+  .codec-pose-loading {
+    height: 310px;
+  }
+  .codec-inputs {
+    min-height: 137px;
+  }
+  .codec-projection figcaption {
+    font-size: 16px;
+  }
+  .codec-marker-tabs {
+    gap: 7px;
+    margin: 0;
+  }
+  .codec-marker-tabs button {
+    font-size: 15px;
+    min-height: 44px;
+    padding: 5px 8px;
+  }
+  .codec-packing-frame button {
+    font-size: 14px;
+  }
+  .codec-packing p {
+    font-size: 14px;
+  }
+  .codec-packing-columns {
+    font-size: 15px;
+  }
+  .codec-scope-note {
+    font-size: 15px;
+  }
+}

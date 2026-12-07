@@ -1,0 +1,398 @@
+{
+  "schema": "uniwave-assets-v1",
+  "repository": "joshmiao/UniWAVE",
+  "publication_status": "ready",
+  "pending": [],
+  "assets": {
+    "shared/vae": {
+      "kind": "backbone_component",
+      "source_repository": "DiffSynth-Studio/Wan-Series-Converted-Safetensors",
+      "source_revision": "150f75d811d51f6c7760154aa7fec371dccda529",
+      "files": [
+        {
+          "path": "models/DiffSynth-Studio/Wan-Series-Converted-Safetensors/Wan2.2_VAE.safetensors",
+          "url": "https://modelscope.cn/models/DiffSynth-Studio/Wan-Series-Converted-Safetensors/resolve/150f75d811d51f6c7760154aa7fec371dccda529/Wan2.2_VAE.safetensors",
+          "sha256": "0e913a2ca571c75fcb63385a8edadcca73454af5842596cb1ad11e4142590996",
+          "bytes": 1409401152
+        }
+      ],
+      "license": "Apache-2.0"
+    },
+    "shared/text_encoder": {
+      "kind": "backbone_component",
+      "source_repository": "DiffSynth-Studio/Wan-Series-Converted-Safetensors",
+      "source_revision": "c535be3126c57216d921514a58251608393589b2",
+      "files": [
+        {
+          "path": "models/DiffSynth-Studio/Wan-Series-Converted-Safetensors/models_t5_umt5-xxl-enc-bf16.safetensors",
+          "url": "https://modelscope.cn/models/DiffSynth-Studio/Wan-Series-Converted-Safetensors/resolve/c535be3126c57216d921514a58251608393589b2/models_t5_umt5-xxl-enc-bf16.safetensors",
+          "sha256": "d92de679881d38af9c89eff7bb1b6d6c9d96cb2b69831e4027e9ecabdd38eb23",
+          "bytes": 11361845432
+        }
+      ],
+      "requires": [
+        "shared/tokenizer"
+      ],
+      "license": "Apache-2.0"
+    },
+    "shared/tokenizer": {
+      "kind": "tokenizer",
+      "source_revision": "37ec512624d61f7aa208f7ea8140a131f93afc9a",
+      "files": [
+        {
+          "path": "models/Wan-AI/Wan2.1-T2V-1.3B/google/umt5-xxl/special_tokens_map.json",
+          "url": "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B/resolve/37ec512624d61f7aa208f7ea8140a131f93afc9a/google/umt5-xxl/special_tokens_map.json",
+          "sha256": "7b8a9f5040adb67b5805abdfd42c1f8d0f3d0e711f10726580eb3789cd0ad61d",
+          "bytes": 6623
+        },
+        {
+          "path": "models/Wan-AI/Wan2.1-T2V-1.3B/google/umt5-xxl/spiece.model",
+          "url": "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B/resolve/37ec512624d61f7aa208f7ea8140a131f93afc9a/google/umt5-xxl/spiece.model",
+          "sha256": "e3909a67b780650b35cf529ac782ad2b6b26e6d1f849d3fbb6a872905f452458",
+          "bytes": 4548313
+        },
+        {
+          "path": "models/Wan-AI/Wan2.1-T2V-1.3B/google/umt5-xxl/tokenizer.json",
+          "url": "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B/resolve/37ec512624d61f7aa208f7ea8140a131f93afc9a/google/umt5-xxl/tokenizer.json",
+          "sha256": "6e197b4d3dbd71da14b4eb255f4fa91c9c1f2068b20a2de2472967ca3d22602b",
+          "bytes": 16837417
+        },
+        {
+          "path": "models/Wan-AI/Wan2.1-T2V-1.3B/google/umt5-xxl/tokenizer_config.json",
+          "url": "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B/resolve/37ec512624d61f7aa208f7ea8140a131f93afc9a/google/umt5-xxl/tokenizer_config.json",
+          "sha256": "ed9a3a8b0faa71a70a32847e0435fe036e6e112d4df4edb7bb48a921e344dc05",
+          "bytes": 61728
+        }
+      ],
+      "license": "Apache-2.0"
+    },
+    "shared/mode_prompts": {
+      "kind": "native_cached_contexts",
+      "byte_identical_source_manifests": true,
+      "files": [
+        {
+          "path": "shared/text/mode_prompts/manifest.json",
+          "url": "https://huggingface.co/joshmiao/UniWAVE/resolve/models-2026-11-26/shared/text/mode_prompts/manifest.json",
+          "sha256": "0cdc23c6aaaa1f506edac25b76f21f5ecc1057697622626a790f8f01653396b8",
+          "bytes": 2553
+        },
+        {
+          "path": "shared/text/mode_prompts/95db578ff04f52300e98c8f52c389e200c84f7d73b7fe542515482649e13645e.t5_len128.wan22ti2v5b.pt",
+          "url": "https://huggingface.co/joshmiao/UniWAVE/resolve/models-2026-11-26/shared/text/mode_prompts/95db578ff04f52300e98c8f52c389e200c84f7d73b7fe542515482649e13645e.t5_len128.wan22ti2v5b.pt",
+          "sha256": "47ff4a313080536bfab95fe2b38e7fa52da0d6b133785106e7f7ae60ccf68acc",
+          "bytes": 1051869
+        },
+        {
+          "path": "shared/text/mode_prompts/93b32cb549938a16eb0af331f478e7f2e03748665495d918c76fec88f85f085b.t5_len128.wan22ti2v5b.pt",
+          "url": "https://huggingface.co/joshmiao/UniWAVE/resolve/models-2026-11-26/shared/text/mode_prompts/93b32cb549938a16eb0af331f478e7f2e03748665495d918c76fec88f85f085b.t5_len128.wan22ti2v5b.pt",
+          "sha256": "cdd43ae1be0c227fbc0983dd2fa9cfbdafee667acdbf795d44fd4af852afec31",
+          "bytes": 1051869
+        },
+        {
+          "path": "shared/text/mode_prompts/policy_encoder_identity_robodojo.json",
+          "url": "https://huggingface.co/joshmiao/UniWAVE/resolve/models-2026-11-26/shared/text/mode_prompts/policy_encoder_identity_robodojo.json",
+          "sha256": "c0737c45f5b9ae4ebf7d3c9b10c4f93a8c84da3e76d73208155edf96c3af7b5d",
+          "bytes": 1237
+        },
+        {
+          "path": "shared/text/mode_prompts/policy_encoder_identity_robotwin.json",
+          "url": "https://huggingface.co/joshmiao/UniWAVE/resolve/models-2026-11-26/shared/text/mode_prompts/policy_encoder_identity_robotwin.json",
+          "sha256": "8929488d5845eea2cce651d3c4356b83d2e0a97c671d05d7c8731b5a2b223e80",
+          "bytes": 1257
+        }
+      ]
+    },
+    "shared/robotwin": {
+      "kind": "native_robot_boundary",
+      "files": [
+        {
+          "path": "shared/robotwin/target_protocol.json",
+          "url": "https://huggingface.co/joshmiao/UniWAVE/resolve/models-2026-11-26/shared/robotwin/target_protocol.json",
+          "sha256": "b4798121d985469370d974dd9eb517be8ffc5929a8b17050cd68a2f29e73f0a4",
+          "bytes": 3992
+        },
+        {
+          "path": "shared/robotwin/config.yml",
+          "url": "https://huggingface.co/joshmiao/UniWAVE/resolve/models-2026-11-26/shared/robotwin/config.yml",
+          "sha256": "a4f043d2d4b44cca5ec47fb498a3194da3f87ff9530dcbfdcee1539a44423d57",
+          "bytes": 1210
+        },
+        {
+          "path": "shared/robotwin/arx5_description_isaac.urdf",
+          "url": "https://huggingface.co/joshmiao/UniWAVE/resolve/models-2026-11-26/shared/robotwin/arx5_description_isaac.urdf",
+          "sha256": "097c59fb19a7b482249c6097df8319586ea7cfd268c015516f103b289a7e761a",
+          "bytes": 61574
+        },
+        {
+          "path": "shared/robotwin/LICENSE",
+          "url": "https://huggingface.co/joshmiao/UniWAVE/resolve/models-2026-11-26/shared/robotwin/LICENSE",
+          "sha256": "c695d421718e54e6f3a60858f0c601125c3ecc60c199332c15947360561e2a9f",
+          "bytes": 1081
+        }
+      ],
+      "scope": "FK robot config and URDF, not simulator meshes/scenes or a complete RoboTwin installation"
+    },
+    "robodojo/policy": {
+      "kind": "inference_weights",
+      "method": "policy",
+      "pointmap": false,
+      "dataset": "robodojo",
+      "population": "all",
+      "checkpoint_step": 108780,
+      "memory_frames": 2,
+      "embedded_action_decoder": true,
+      "pretrained_base_dit_required": false,
+      "resume_state_included": false,
+      "native_config_sha256": "b95fa34a3f7ee90c922e0e67e1c84c7a84b732a66eb3b0fe35b2011d1567748f",
+      "requires": [
+        "shared/vae",
+        "shared/text_encoder"
+      ],
+      "files": [
+        {
+          "path": "models/robodojo/policy/model.pt",
+          "url": "https://huggingface.co/joshmiao/UniWAVE/resolve/models-2026-11-26/models/robodojo/policy/model.pt",
+          "sha256": "a9aa246fc2156ba788cc4cf19187e76c91534ddc78c8f0e4a85e2f550078d9bf",
+          "bytes": 10022183001
+        },
+        {
+          "path": "models/robodojo/policy/config.yaml",
+          "url": "https://huggingface.co/joshmiao/UniWAVE/resolve/models-2026-11-26/models/robodojo/policy/config.yaml",
+          "sha256": "bc9c29bbd5b4bbb02a6e45ef4392c3b4a4c77a8230e7ed0ba6859fccc17eb36e",
+          "bytes": 2525
+        }
+      ],
+      "license": "Apache-2.0"
+    },
+    "robodojo/policy_pointmap": {
+      "kind": "inference_weights",
+      "method": "policy",
+      "pointmap": true,
+      "dataset": "robodojo",
+      "population": "all",
+      "checkpoint_step": 108780,
+      "memory_frames": 2,
+      "embedded_action_decoder": true,
+      "pretrained_base_dit_required": false,
+      "resume_state_included": false,
+      "native_config_sha256": "6c0b3091823fbb8fae3cd12e737cc42a972049c07087852c1fa81db7c2188603",
+      "requires": [
+        "shared/vae",
+        "shared/text_encoder"
+      ],
+      "files": [
+        {
+          "path": "models/robodojo/policy_pointmap/model.pt",
+          "url": "https://huggingface.co/joshmiao/UniWAVE/resolve/models-2026-11-26/models/robodojo/policy_pointmap/model.pt",
+          "sha256": "31235bd9ef53e64019d2f06e5f15d7acadba6462bcd12765e6bc736f3b4c4601",
+          "bytes": 10022190809
+        },
+        {
+          "path": "models/robodojo/policy_pointmap/config.yaml",
+          "url": "https://huggingface.co/joshmiao/UniWAVE/resolve/models-2026-11-26/models/robodojo/policy_pointmap/config.yaml",
+          "sha256": "ad3a5eaa12ae19395704ec52327efe368c25577fb1ae429db62ecd3319a29225",
+          "bytes": 3888
+        }
+      ],
+      "license": "Apache-2.0"
+    },
+    "robotwin/clean/policy": {
+      "kind": "inference_weights",
+      "method": "policy",
+      "pointmap": false,
+      "dataset": "robotwin",
+      "population": "clean",
+      "checkpoint_step": 175288,
+      "memory_frames": 0,
+      "embedded_action_decoder": true,
+      "pretrained_base_dit_required": false,
+      "resume_state_included": false,
+      "native_config_sha256": "d6d37d4b97c1335d48c7ff367dabfea98460f82dcf6e8007782e03c03b05af15",
+      "requires": [
+        "shared/vae",
+        "shared/text_encoder",
+        "shared/robotwin"
+      ],
+      "files": [
+        {
+          "path": "models/robotwin/clean/policy/model.pt",
+          "url": "https://huggingface.co/joshmiao/UniWAVE/resolve/models-2026-11-26/models/robotwin/clean/policy/model.pt",
+          "sha256": "0bea08287efb160df018bb08f8b6a1af4bbb8a0e3556f83b0e77bb0a3dc9ce2b",
+          "bytes": 10022182681
+        },
+        {
+          "path": "models/robotwin/clean/policy/config.yaml",
+          "url": "https://huggingface.co/joshmiao/UniWAVE/resolve/models-2026-11-26/models/robotwin/clean/policy/config.yaml",
+          "sha256": "c71411274e5820b4d5c4aad4bca8289c2b3c9314e136351d010f61441f2bd1c5",
+          "bytes": 2486
+        }
+      ],
+      "license": "Apache-2.0"
+    },
+    "robotwin/clean/policy_pointmap": {
+      "kind": "inference_weights",
+      "method": "policy",
+      "pointmap": true,
+      "dataset": "robotwin",
+      "population": "clean",
+      "checkpoint_step": 175288,
+      "memory_frames": 0,
+      "embedded_action_decoder": true,
+      "pretrained_base_dit_required": false,
+      "resume_state_included": false,
+      "native_config_sha256": "2743fe166fe586ff8ad5e74991c8a271eaae869375969712bfc2d78a6e37189b",
+      "requires": [
+        "shared/vae",
+        "shared/text_encoder",
+        "shared/mode_prompts",
+        "shared/robotwin"
+      ],
+      "files": [
+        {
+          "path": "models/robotwin/clean/policy_pointmap/model.pt",
+          "url": "https://huggingface.co/joshmiao/UniWAVE/resolve/models-2026-11-26/models/robotwin/clean/policy_pointmap/model.pt",
+          "sha256": "c7d894e6bae3c52913d27ac7b83c47de17f6fb9b8637fde939fe99815f890066",
+          "bytes": 10022192729
+        },
+        {
+          "path": "models/robotwin/clean/policy_pointmap/config.yaml",
+          "url": "https://huggingface.co/joshmiao/UniWAVE/resolve/models-2026-11-26/models/robotwin/clean/policy_pointmap/config.yaml",
+          "sha256": "f77d5a1fc7d1a85c183f2934fef996242fa45f15066462898275cf08ee92ab4b",
+          "bytes": 5054
+        }
+      ],
+      "license": "Apache-2.0"
+    },
+    "robotwin/all/policy": {
+      "kind": "inference_weights",
+      "method": "policy",
+      "pointmap": false,
+      "dataset": "robotwin",
+      "population": "all",
+      "checkpoint_step": 169092,
+      "memory_frames": 0,
+      "embedded_action_decoder": true,
+      "pretrained_base_dit_required": false,
+      "resume_state_included": false,
+      "native_config_sha256": "469ffc0aa092facdf987cb38650622264200b78e2f4fb41499a655f477c3e504",
+      "requires": [
+        "shared/vae",
+        "shared/text_encoder",
+        "shared/robotwin"
+      ],
+      "files": [
+        {
+          "path": "models/robotwin/all/policy/model.pt",
+          "url": "https://huggingface.co/joshmiao/UniWAVE/resolve/models-2026-11-26/models/robotwin/all/policy/model.pt",
+          "sha256": "f9d312edee164d0e43957efc67897b95932bd4060e88f668b48db03d10caffb6",
+          "bytes": 10022182681
+        },
+        {
+          "path": "models/robotwin/all/policy/config.yaml",
+          "url": "https://huggingface.co/joshmiao/UniWAVE/resolve/models-2026-11-26/models/robotwin/all/policy/config.yaml",
+          "sha256": "f1b78ce38faa36ec050b7ade8e8ce380aeafa4723ad949473935b7d48d23c936",
+          "bytes": 2492
+        }
+      ],
+      "license": "Apache-2.0"
+    },
+    "robotwin/all/policy_pointmap": {
+      "kind": "inference_weights",
+      "method": "policy",
+      "pointmap": true,
+      "dataset": "robotwin",
+      "population": "all",
+      "checkpoint_step": 169092,
+      "memory_frames": 0,
+      "embedded_action_decoder": true,
+      "pretrained_base_dit_required": false,
+      "resume_state_included": false,
+      "native_config_sha256": "1bef5acaf5d98c4013e4451d68fdfa47830fbcaa1fecd25c66054743d420c05c",
+      "requires": [
+        "shared/vae",
+        "shared/text_encoder",
+        "shared/mode_prompts",
+        "shared/robotwin"
+      ],
+      "files": [
+        {
+          "path": "models/robotwin/all/policy_pointmap/model.pt",
+          "url": "https://huggingface.co/joshmiao/UniWAVE/resolve/models-2026-11-26/models/robotwin/all/policy_pointmap/model.pt",
+          "sha256": "e7a12ca42d1c35fe24a999e8ed0e25fa4004054fb9abda0e59e618af18569c4b",
+          "bytes": 10022192217
+        },
+        {
+          "path": "models/robotwin/all/policy_pointmap/config.yaml",
+          "url": "https://huggingface.co/joshmiao/UniWAVE/resolve/models-2026-11-26/models/robotwin/all/policy_pointmap/config.yaml",
+          "sha256": "c5263b8a5b5ef58a59e996f68b8e90db08b39358a660fb044bd0eeb1badb4965",
+          "bytes": 5023
+        }
+      ],
+      "license": "Apache-2.0"
+    },
+    "robodojo/idm_pointmap": {
+      "kind": "inference_weights",
+      "method": "idm",
+      "pointmap": true,
+      "dataset": "robodojo",
+      "population": "all",
+      "checkpoint_step": 18130,
+      "memory_frames": 2,
+      "embedded_action_decoder": true,
+      "pretrained_base_dit_required": false,
+      "resume_state_included": false,
+      "native_config_sha256": "5903f60e07efdf102ffac2fcbf3d9f33bf5f110b9744b28ab75570f0f3eb95eb",
+      "requires": [
+        "shared/vae",
+        "shared/mode_prompts"
+      ],
+      "files": [
+        {
+          "path": "models/robodojo/idm_pointmap/model.pt",
+          "url": "https://huggingface.co/joshmiao/UniWAVE/resolve/models-2026-11-26/models/robodojo/idm_pointmap/model.pt",
+          "sha256": "5717ee98b967f6259806546de521efbe7a9122aeaabbb41df71f92e49430ff05",
+          "bytes": 10022192601
+        },
+        {
+          "path": "models/robodojo/idm_pointmap/config.yaml",
+          "url": "https://huggingface.co/joshmiao/UniWAVE/resolve/models-2026-11-26/models/robodojo/idm_pointmap/config.yaml",
+          "sha256": "68cc5a39ba20812749cacb7696263b5a651ad945380631d1ab6da915d3e85215",
+          "bytes": 4900
+        }
+      ],
+      "license": "Apache-2.0"
+    },
+    "robodojo/acwm_pointmap": {
+      "kind": "inference_weights",
+      "method": "acwm",
+      "pointmap": true,
+      "dataset": "robodojo",
+      "population": "all",
+      "checkpoint_step": 18130,
+      "memory_frames": 2,
+      "embedded_action_decoder": true,
+      "pretrained_base_dit_required": false,
+      "resume_state_included": false,
+      "native_config_sha256": "22f5cb3981b9babe70ab913e68001b1dd30d4cf4884da9d938b3fe47216857bf",
+      "requires": [
+        "shared/vae",
+        "shared/mode_prompts"
+      ],
+      "files": [
+        {
+          "path": "models/robodojo/acwm_pointmap/model.pt",
+          "url": "https://huggingface.co/joshmiao/UniWAVE/resolve/models-2026-11-26/models/robodojo/acwm_pointmap/model.pt",
+          "sha256": "46eb293c514b32854c647f44d594a845e1f006b6846aa1b3666f0cbdad704a9c",
+          "bytes": 10022192793
+        },
+        {
+          "path": "models/robodojo/acwm_pointmap/config.yaml",
+          "url": "https://huggingface.co/joshmiao/UniWAVE/resolve/models-2026-11-26/models/robodojo/acwm_pointmap/config.yaml",
+          "sha256": "feae8c5edf62cee3b0ed3822efed090219e1d3310df56f6951ee7dabf984dac4",
+          "bytes": 4878
+        }
+      ],
+      "license": "Apache-2.0"
+    }
+  }
+}

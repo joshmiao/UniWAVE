@@ -1,0 +1,16 @@
+epochs: 3
+seed: 20261003
+batch_size_patches: 512
+lr: 0.0001
+synthetic_real_ratio: 1/10
+real_patches_per_epoch: 39516864
+source_exposure_budgets:
+- 118550592
+- 11855060
+domain: robotwin
+view: all
+sampler: mixed-ratio
+lr_schedule: cosine
+eval_batch_size: 1024
+meaning: synthetic_real_ratio is synthetic patches / real patches
+renderer: configs/data/robotwin/codec_metadata.json

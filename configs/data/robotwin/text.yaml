@@ -1,0 +1,11 @@
+overwrite: true
+model:
+  model_id: Wan-AI/Wan2.2-TI2V-5B
+  tokenizer_model_id: Wan-AI/Wan2.1-T2V-1.3B
+  redirect_common_files: true
+data:
+  train:
+    dataset_root: ${oc.env:UNIWAVE_DATASET_ROOT}
+    text_embedding_cache_dir: ${oc.env:UNIWAVE_ASSET_ROOT}/robotwin/text
+    context_len: 128
+text_task_ids_path: ${oc.env:UNIWAVE_ASSET_ROOT}/robotwin/text_inventory/used_task_ids.npy

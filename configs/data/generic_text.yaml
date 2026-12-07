@@ -1,0 +1,22 @@
+overwrite: true
+model:
+  model_id: Wan-AI/Wan2.2-TI2V-5B
+  tokenizer_model_id: Wan-AI/Wan2.1-T2V-1.3B
+  redirect_common_files: true
+data:
+  train:
+    dataset_root: ${oc.env:UNIWAVE_DATASET_ROOT}
+    text_embedding_cache_dir: ${oc.env:UNIWAVE_ASSET_ROOT}/mode_prompts
+    context_len: 128
+mode_prompt_contract:
+  schema: uniwave-mixed-mode-prompts-v1
+  policy_template: 'A video recorded from a robot''s point of view executing the following
+    instruction: {task}'
+  generic_prompts:
+    acwm: Generate future RGB observations conditioned on the current RGB observation,
+      current robot state, and the given future robot actions.
+    idm: Recover the robot actions from the observed RGB video, conditioned on the
+      current robot state.
+  context_len: 128
+  context_dtype: bfloat16
+  mask_dtype: bool

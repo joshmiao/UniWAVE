@@ -1,0 +1,79 @@
+{
+  "schema": "uniwave-v2-pointmap-domain-v1",
+  "coordinate_frame": "opencv_camera_xyz_m",
+  "axes": [
+    "right",
+    "down",
+    "forward"
+  ],
+  "depth_source": "videos/chunk-{episode_chunk:03d}/observation.depth_ffv1.{camera}/episode_{episode_index:06d}.mkv",
+  "depth_storage": "uint16_millimeters_camera_z",
+  "cameras": [
+    "cam_high",
+    "cam_left_wrist",
+    "cam_right_wrist"
+  ],
+  "source_shape_hw": [
+    240,
+    320
+  ],
+  "intrinsics": "meta/camera_intrinsics.json_native_grid",
+  "extrinsics": "unused_per_camera_local_coordinates",
+  "valid_depth_m_exclusive": [
+    0.01,
+    2.0
+  ],
+  "norm_bounds": {
+    "x": [
+      -1.0,
+      1.0
+    ],
+    "y": [
+      -1.0,
+      1.0
+    ],
+    "z": [
+      0.0,
+      2.0
+    ]
+  },
+  "normalization": "clip_xyz_then_affine_to_minus1_plus1",
+  "invalid_xyz_m": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "resample": "native_xyz_then_nearest_floor",
+  "slot_shapes_hw": [
+    [
+      256,
+      320
+    ],
+    [
+      128,
+      160
+    ],
+    [
+      128,
+      160
+    ]
+  ],
+  "composite_shape_hw": [
+    384,
+    320
+  ],
+  "video_offsets": [
+    0,
+    4,
+    8,
+    12,
+    16,
+    20,
+    24,
+    28,
+    32
+  ],
+  "raw_frames": 9,
+  "latent_frames": 3,
+  "pointmap_initial_frame": "predicted_target"
+}

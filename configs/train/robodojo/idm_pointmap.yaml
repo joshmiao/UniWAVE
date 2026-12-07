@@ -1,0 +1,460 @@
+# Pure idm configuration; see scripts/README.md#training for prepared asset bindings.
+output_dir: ${assets.root}/runs/robodojo_idm_pointmap
+batch_size: 32
+num_workers: 8
+lr_scheduler_type: cosine
+learning_rate: 0.0001
+num_epochs: 5
+max_steps: 18130
+log_every: 10
+save_every: 0
+max_checkpoints: 3
+eval_every: 0
+eval_num_inference_steps: 10
+gradient_accumulation_steps: 1
+mixed_precision: bf16
+seed: 0
+max_grad_norm: 1.0
+weight_decay: 0.01
+resume: null
+trainable_scope: dit
+stage_profile:
+  enabled: false
+  warmup_steps: 5
+  log_every: 10
+  nvtx: false
+  output: log
+wandb:
+  enabled: false
+  project: uniwave
+  name: robodojo_idm_pointmap
+tensorboard:
+  enabled: true
+  dir: ${output_dir}/tensorboard
+artifact_root: ${assets.root}
+experiment: robodojo_idm_pointmap
+run_id: robodojo_idm_pointmap
+global_batch_size: 512
+save_every_seconds: 600
+max_training_states: 1
+initial_weights: null
+dataset_identity: null
+validation_stop_after_step: null
+profile_only: false
+model:
+  _target_: uniwave.models.campaign_model.CampaignPointMapDecoderAuxUniWAVE.from_wan22_pretrained
+  model_id: Wan-AI/Wan2.2-TI2V-5B
+  tokenizer_model_id: Wan-AI/Wan2.1-T2V-1.3B
+  tokenizer_max_len: 128
+  load_text_encoder: false
+  redirect_common_files: true
+  skip_dit_load_from_pretrain: false
+  stage: joint
+  action_video_freq_ratio: 4
+  action_keyframe_stride: 1
+  checkpoint_blocks: 28
+  renderer_config:
+    height: 384
+    width: 320
+    pack_size: 4
+    marker_length: 0.14
+    sigma_pixels: 3.0
+    gripper_background: 0.25
+    bounds_min:
+    - - -1.19
+      - -1.34
+      - 0.0
+    - - -0.59
+      - -1.34
+      - 0.0
+    bounds_max:
+    - - 0.59
+      - 0.44
+      - 1.73
+    - - 1.19
+      - 0.44
+      - 1.73
+    projection_variant: cyclic_weighted
+  loss_lambda_video: 1.0
+  loss_lambda_action: 1.0
+  decoder_loss_weight: 1.0
+  train_shift: 5.0
+  infer_shift: 5.0
+  num_train_timesteps: 1000
+  vae_encode_batch_size: 1
+  dit_config:
+    has_image_input: false
+    patch_size:
+    - 1
+    - 2
+    - 2
+    in_dim: 48
+    hidden_dim: 3072
+    ffn_dim: 14336
+    freq_dim: 256
+    text_dim: 4096
+    out_dim: 48
+    num_heads: 24
+    attn_head_dim: 128
+    num_layers: 30
+    eps: 1.0e-06
+    seperated_timestep: true
+    require_clip_embedding: false
+    require_vae_embedding: false
+    fuse_vae_embedding_in_latents: true
+    use_gradient_checkpointing: true
+    action_conditioned: false
+  enable_pointmap: true
+  pointmap_contract:
+    axes:
+    - right
+    - down
+    - forward
+    cameras:
+    - cam_head
+    - cam_left_wrist
+    - cam_right_wrist
+    composite_shape_hw:
+    - 384
+    - 320
+    coordinate_frame: opencv_camera_xyz_m
+    depth_source: vision/{camera}/approximate_depths
+    depth_storage: uint16_millimeters_camera_z
+    extrinsics: unused_per_camera_local_coordinates
+    intrinsics: stored_hdf5_intrinsic_matrix_at_native_resolution
+    invalid_xyz_m:
+    - 0.0
+    - 0.0
+    - 0.0
+    latent_frames: 3
+    norm_bounds:
+      x:
+      - -1.0
+      - 1.0
+      y:
+      - -1.0
+      - 1.0
+      z:
+      - 0
+      - 2.0
+    normalization: clip_xyz_then_affine_to_minus1_plus1
+    pointmap_initial_frame: predicted_target
+    raw_frames: 9
+    resample: native_xyz_then_nearest_floor
+    schema: uniwave-v2-pointmap-domain-v1
+    slot_shapes_hw:
+    - - 256
+      - 320
+    - - 128
+      - 160
+    - - 128
+      - 160
+    source_shape_hw:
+    - 480
+    - 640
+    valid_depth_m_exclusive:
+    - 0.01
+    - 2.0
+    video_offsets:
+    - 0
+    - 4
+    - 8
+    - 12
+    - 16
+    - 20
+    - 24
+    - 28
+    - 32
+  pointmap_vae_sha256: 0e913a2ca571c75fcb63385a8edadcca73454af5842596cb1ad11e4142590996
+  loss_lambda_pointmap: 1.0
+  allow_two_stream_warmstart: false
+  decoder_max_sigma: 0.5
+  aux_max_samples_per_rank: 2
+  aux_decode_batch_size: 1
+  action_decoder:
+    _target_: uniwave.training.trainer.load_training_decoder
+    checkpoint: ${assets.root}/robodojo/cnn/decoder.pt
+    action_video_freq_ratio: 4
+    action_keyframe_stride: 1
+    renderer_config:
+      height: 384
+      width: 320
+      pack_size: 4
+      marker_length: 0.14
+      sigma_pixels: 3.0
+      gripper_background: 0.25
+      bounds_min:
+      - - -1.19
+        - -1.34
+        - 0.0
+      - - -0.59
+        - -1.34
+        - 0.0
+      bounds_max:
+      - - 0.59
+        - 0.44
+        - 1.73
+      - - 1.19
+        - 0.44
+        - 1.73
+      projection_variant: cyclic_weighted
+  aux_decoder_mode: joint
+  framewise_adaln: true
+  compile_rmsnorm: true
+  training_regime: mixed
+  mode_probabilities: null
+  mode_seed: 0
+  memory_frames: 2
+  aux_global_sample_cap: 32
+  mode_prompt_contract:
+    schema: uniwave-mixed-mode-prompts-v1
+    policy_template: 'A video recorded from a robot''s point of view executing the
+      following instruction: {task}'
+    generic_prompts:
+      acwm: Generate future RGB observations conditioned on the current RGB observation,
+        current robot state, and the given future robot actions.
+      idm: Recover the robot actions from the observed RGB video, conditioned on the
+        current robot state.
+    context_len: 128
+    context_dtype: bfloat16
+    mask_dtype: bool
+  mode_prompt_cache:
+    directory: ${assets.root}/mode_prompts
+    manifest_sha256: 0cdc23c6aaaa1f506edac25b76f21f5ecc1057697622626a790f8f01653396b8
+    policy_encoder_identity: ${assets.root}/mode_prompts/policy_encoder_identity_robodojo.json
+    policy_encoder_identity_sha256: c0737c45f5b9ae4ebf7d3c9b10c4f93a8c84da3e76d73208155edf96c3af7b5d
+  training_schedule:
+    schema: uniwave-acwm-prefix-four-branch-v1
+    prefix_updates: 0
+    total_updates: 18130
+    probabilities:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 1.0
+  attention_contract: observed_prefix_bidirectional_v1
+  async_noise_contract: independent_ra_pm_follower_v1
+  conditional_attention_contract: null
+  idm_condition_noise_contract: null
+data:
+  train:
+    _target_: uniwave.data.robodojo.robodojo_variants.RoboDojoWindowVariantDataset
+    dataset:
+      _target_: uniwave.data.robodojo.robodojo_hue.RoboDojoHueWindowMemoryDataset
+      dataset:
+        _target_: uniwave.data.robodojo.robodojo_hue.RoboDojoHueObservationPointmapDataset
+        dataset_root: ${assets.dataset_root}
+        split: all
+        val_set_proportion: 0
+        split_seed: 42
+        horizon: 32
+        action_video_freq_ratio: 4
+        action_keyframe_stride: 1
+        sample_stride: 1
+        boundary_policy: error
+        tail_policy: fastwam_repeat_last
+        text_embedding_cache_dir: ${assets.root}/robodojo/text
+        cache_dir: null
+        cache_required: true
+        renderer_config:
+          height: 384
+          width: 320
+          pack_size: 4
+          marker_length: 0.14
+          sigma_pixels: 3.0
+          gripper_background: 0.25
+          bounds_min:
+          - - -1.19
+            - -1.34
+            - 0.0
+          - - -0.59
+            - -1.34
+            - 0.0
+          bounds_max:
+          - - 0.59
+            - 0.44
+            - 1.73
+          - - 1.19
+            - 0.44
+            - 1.73
+          projection_variant: cyclic_weighted
+        episode_ids: null
+        max_samples: null
+        _convert_: all
+        expected_episodes: 3500
+        source_identity_path: ${assets.root}/robodojo/identities/action/source_identity.json
+        rgb_cache_dir: ${assets.root}/robodojo/latents/rgb/variant_0
+        action_cache_dir: ${assets.root}/robodojo/latents/action
+        pointmap_source_index: ${assets.root}/robodojo/pointmap/index.json
+        pointmap_cache_dir: ${assets.root}/robodojo/latents/pointmap
+        pointmap_cache_required: true
+        pointmap_contract:
+          axes:
+          - right
+          - down
+          - forward
+          cameras:
+          - cam_head
+          - cam_left_wrist
+          - cam_right_wrist
+          composite_shape_hw:
+          - 384
+          - 320
+          coordinate_frame: opencv_camera_xyz_m
+          depth_source: vision/{camera}/approximate_depths
+          depth_storage: uint16_millimeters_camera_z
+          extrinsics: unused_per_camera_local_coordinates
+          intrinsics: stored_hdf5_intrinsic_matrix_at_native_resolution
+          invalid_xyz_m:
+          - 0.0
+          - 0.0
+          - 0.0
+          latent_frames: 3
+          norm_bounds:
+            x:
+            - -1.0
+            - 1.0
+            y:
+            - -1.0
+            - 1.0
+            z:
+            - 0
+            - 2.0
+          normalization: clip_xyz_then_affine_to_minus1_plus1
+          pointmap_initial_frame: predicted_target
+          raw_frames: 9
+          resample: native_xyz_then_nearest_floor
+          schema: uniwave-v2-pointmap-domain-v1
+          slot_shapes_hw:
+          - - 256
+            - 320
+          - - 128
+            - 160
+          - - 128
+            - 160
+          source_shape_hw:
+          - 480
+          - 640
+          valid_depth_m_exclusive:
+          - 0.01
+          - 2.0
+          video_offsets:
+          - 0
+          - 4
+          - 8
+          - 12
+          - 16
+          - 20
+          - 24
+          - 28
+          - 32
+        pointmap_vae_sha256: 0e913a2ca571c75fcb63385a8edadcca73454af5842596cb1ad11e4142590996
+        pointmap_expected_episodes: 3500
+        pointmap_require_owned_sources: false
+        rgb_window_color_config:
+          schema: uniwave-dojo-window-hue-v1
+          domain: dojo
+          seed: 20261010
+          probability: 0.8
+          variant: 0
+          brightness: 0.3
+          contrast: 0.3
+          saturation: 0.3
+          gamma: 0.15
+          hue: 0.03
+      memory_cache_dir: ${assets.root}/robodojo/latents/memory/variant_0
+    rgb_variant_cache_dirs:
+    - ${assets.root}/robodojo/latents/rgb/variant_0
+    - ${assets.root}/robodojo/latents/rgb/variant_1
+    - ${assets.root}/robodojo/latents/rgb/variant_2
+    - ${assets.root}/robodojo/latents/rgb/variant_3
+    - ${assets.root}/robodojo/latents/rgb/variant_4
+    - ${assets.root}/robodojo/latents/rgb/variant_5
+    memory_variant_cache_dirs:
+    - ${assets.root}/robodojo/latents/memory/variant_0
+    - ${assets.root}/robodojo/latents/memory/variant_1
+    - ${assets.root}/robodojo/latents/memory/variant_2
+    - ${assets.root}/robodojo/latents/memory/variant_3
+    - ${assets.root}/robodojo/latents/memory/variant_4
+    - ${assets.root}/robodojo/latents/memory/variant_5
+  val: null
+method_id: uniwave_idm_pointmap
+stage_name: idm_pointmap
+stage_mode: joint
+pointmap_contract:
+  axes:
+  - right
+  - down
+  - forward
+  cameras:
+  - cam_head
+  - cam_left_wrist
+  - cam_right_wrist
+  composite_shape_hw:
+  - 384
+  - 320
+  coordinate_frame: opencv_camera_xyz_m
+  depth_source: vision/{camera}/approximate_depths
+  depth_storage: uint16_millimeters_camera_z
+  extrinsics: unused_per_camera_local_coordinates
+  intrinsics: stored_hdf5_intrinsic_matrix_at_native_resolution
+  invalid_xyz_m:
+  - 0.0
+  - 0.0
+  - 0.0
+  latent_frames: 3
+  norm_bounds:
+    x:
+    - -1.0
+    - 1.0
+    y:
+    - -1.0
+    - 1.0
+    z:
+    - 0
+    - 2.0
+  normalization: clip_xyz_then_affine_to_minus1_plus1
+  pointmap_initial_frame: predicted_target
+  raw_frames: 9
+  resample: native_xyz_then_nearest_floor
+  schema: uniwave-v2-pointmap-domain-v1
+  slot_shapes_hw:
+  - - 256
+    - 320
+  - - 128
+    - 160
+  - - 128
+    - 160
+  source_shape_hw:
+  - 480
+  - 640
+  valid_depth_m_exclusive:
+  - 0.01
+  - 2.0
+  video_offsets:
+  - 0
+  - 4
+  - 8
+  - 12
+  - 16
+  - 20
+  - 24
+  - 28
+  - 32
+pointmap_source_index: ${assets.root}/robodojo/pointmap/index.json
+pointmap_cache_dir: ${assets.root}/robodojo/latents/pointmap
+pointmap_vae_sha256: 0e913a2ca571c75fcb63385a8edadcca73454af5842596cb1ad11e4142590996
+evaluation_checkpoints:
+  enabled: true
+  open_loop_every_epochs: 5
+  closed_loop_every_epochs: 5
+  include_stage_final: true
+window_variant_sampling:
+  schema: uniwave-window-variant-cycle-v1
+  variants: 6
+  base_windows: 1856102
+lr_schedule_total_steps: null
+assets:
+  root: ${oc.env:UNIWAVE_ASSET_ROOT,artifacts}
+  model_root: ${oc.env:UNIWAVE_MODEL_ROOT,models}
+  dataset_root: ${oc.env:UNIWAVE_DATASET_ROOT,datasets/robodojo}

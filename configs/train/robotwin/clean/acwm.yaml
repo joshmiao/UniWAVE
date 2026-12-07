@@ -1,0 +1,444 @@
+# Pure acwm configuration; see scripts/README.md#training for prepared asset bindings.
+output_dir: ${assets.root}/runs/robotwin_clean_acwm
+batch_size: 16
+num_workers: 8
+lr_scheduler_type: cosine
+learning_rate: 0.0002
+num_epochs: 1
+max_steps: 21911
+log_every: 10
+save_every: 0
+max_checkpoints: 3
+eval_every: 0
+eval_num_inference_steps: 10
+gradient_accumulation_steps: 1
+mixed_precision: bf16
+seed: 0
+max_grad_norm: 1.0
+weight_decay: 0.01
+resume: null
+trainable_scope: dit
+stage_profile:
+  enabled: false
+  warmup_steps: 5
+  log_every: 10
+  nvtx: false
+  output: log
+wandb:
+  enabled: false
+  project: uniwave
+  name: robotwin_clean_acwm
+tensorboard:
+  enabled: true
+  dir: ${output_dir}/tensorboard
+artifact_root: ${assets.root}
+experiment: robotwin_clean_acwm
+run_id: robotwin_clean_acwm
+global_batch_size: 256
+save_every_seconds: 1800
+max_training_states: 1
+initial_weights: null
+dataset_identity: null
+validation_stop_after_step: null
+profile_only: false
+model:
+  _target_: uniwave.models.campaign_model.CampaignDecoderAuxUniWAVE.from_wan22_pretrained
+  model_id: Wan-AI/Wan2.2-TI2V-5B
+  tokenizer_model_id: Wan-AI/Wan2.1-T2V-1.3B
+  tokenizer_max_len: 128
+  load_text_encoder: false
+  redirect_common_files: true
+  skip_dit_load_from_pretrain: false
+  stage: joint
+  action_video_freq_ratio: 4
+  action_keyframe_stride: 1
+  checkpoint_blocks: 0
+  renderer_config:
+    height: 384
+    width: 320
+    pack_size: 4
+    marker_length: 0.14
+    sigma_pixels: 3.0
+    gripper_background: 0.25
+    bounds_min:
+    - - -1.2
+      - -1.32
+      - 0.01
+    - - -0.6
+      - -1.32
+      - 0.01
+    bounds_max:
+    - - 0.61
+      - 0.48
+      - 1.76
+    - - 1.21
+      - 0.48
+      - 1.75
+    projection_variant: cyclic_weighted
+  loss_lambda_video: 1.0
+  loss_lambda_action: 1.0
+  decoder_loss_weight: 1.0
+  train_shift: 5.0
+  infer_shift: 5.0
+  num_train_timesteps: 1000
+  vae_encode_batch_size: 1
+  dit_config:
+    has_image_input: false
+    patch_size:
+    - 1
+    - 2
+    - 2
+    in_dim: 48
+    hidden_dim: 3072
+    ffn_dim: 14336
+    freq_dim: 256
+    text_dim: 4096
+    out_dim: 48
+    num_heads: 24
+    attn_head_dim: 128
+    num_layers: 30
+    eps: 1.0e-06
+    seperated_timestep: true
+    require_clip_embedding: false
+    require_vae_embedding: false
+    fuse_vae_embedding_in_latents: true
+    use_gradient_checkpointing: false
+    action_conditioned: false
+  aux_decoder_mode: joint
+  decoder_max_sigma: 0.5
+  aux_max_samples_per_rank: 1
+  aux_decode_batch_size: 1
+  action_decoder:
+    _target_: uniwave.training.trainer.load_training_decoder
+    checkpoint: ${assets.root}/robotwin/cnn/clean/decoder.pt
+    action_video_freq_ratio: 4
+    action_keyframe_stride: 1
+    renderer_config:
+      height: 384
+      width: 320
+      pack_size: 4
+      marker_length: 0.14
+      sigma_pixels: 3.0
+      gripper_background: 0.25
+      bounds_min:
+      - - -1.2
+        - -1.32
+        - 0.01
+      - - -0.6
+        - -1.32
+        - 0.01
+      bounds_max:
+      - - 0.61
+        - 0.48
+        - 1.76
+      - - 1.21
+        - 0.48
+        - 1.75
+      projection_variant: cyclic_weighted
+  training_regime: mixed
+  mode_probabilities: null
+  mode_seed: 0
+  memory_frames: 0
+  aux_global_sample_cap: 16
+  framewise_adaln: true
+  compile_rmsnorm: true
+  mode_prompt_contract:
+    schema: uniwave-mixed-mode-prompts-v1
+    policy_template: 'A video recorded from a robot''s point of view executing the
+      following instruction: {task}'
+    generic_prompts:
+      acwm: Generate future RGB observations conditioned on the current RGB observation,
+        current robot state, and the given future robot actions.
+      idm: Recover the robot actions from the observed RGB video, conditioned on the
+        current robot state.
+    context_len: 128
+    context_dtype: bfloat16
+    mask_dtype: bool
+  mode_prompt_cache:
+    directory: ${assets.root}/mode_prompts
+    manifest_sha256: 0cdc23c6aaaa1f506edac25b76f21f5ecc1057697622626a790f8f01653396b8
+    policy_encoder_identity: ${assets.root}/mode_prompts/policy_encoder_identity_robotwin.json
+    policy_encoder_identity_sha256: 8929488d5845eea2cce651d3c4356b83d2e0a97c671d05d7c8731b5a2b223e80
+  training_schedule:
+    schema: uniwave-acwm-prefix-four-branch-v1
+    prefix_updates: 0
+    total_updates: 21911
+    probabilities:
+    - 0.0
+    - 0.0
+    - 1.0
+    - 0.0
+  attention_contract: observed_prefix_bidirectional_v1
+  async_noise_contract: half_circle_independent_ra_pm_follower_v1
+  conditional_attention_contract: null
+  idm_condition_noise_contract: idm_future_rgb_75clean_25uniform_sigma0p1_v1
+data:
+  train:
+    dataset_root: ${assets.dataset_root}
+    source_identity_path: ${assets.root}/robotwin/identities/action/source_identity.json
+    rgb_cache_dir: null
+    action_cache_dir: ${assets.root}/robotwin/latents/action
+    pointmap_cache_dir: null
+    text_embedding_cache_dir: ${assets.root}/robotwin/text
+    target_protocol: ${assets.root}/robotwin/target_protocol.json
+    renderer_config:
+      height: 384
+      width: 320
+      pack_size: 4
+      marker_length: 0.14
+      sigma_pixels: 3.0
+      gripper_background: 0.25
+      bounds_min:
+      - - -1.2
+        - -1.32
+        - 0.01
+      - - -0.6
+        - -1.32
+        - 0.01
+      bounds_max:
+      - - 0.61
+        - 0.48
+        - 1.76
+      - - 1.21
+        - 0.48
+        - 1.75
+      projection_variant: cyclic_weighted
+    expected_episodes: 27500
+    sample_stride: 1
+    max_samples: null
+    tail_policy: fastwam_repeat_last
+    rgb_variant: 0
+    episode_ids: null
+    _target_: uniwave.data.robotwin.robotwin_appearance_training.RoboTwinAppearanceLatentDataset
+    _convert_: all
+    text_inventory: ${assets.root}/robotwin/text_inventory
+    pointmap_contract: null
+    selection_path: ${assets.root}/robotwin/clean_selection.json
+    rgb_variant_cache_dirs:
+      '0': ${assets.root}/robotwin/latents/clean/rgb/variant_0
+      '1': ${assets.root}/robotwin/latents/clean/rgb/variant_1
+      '2': ${assets.root}/robotwin/latents/clean/rgb/variant_2
+      '3': ${assets.root}/robotwin/latents/clean/rgb/variant_3
+      '4': ${assets.root}/robotwin/latents/clean/rgb/variant_4
+      '5': ${assets.root}/robotwin/latents/clean/rgb/variant_5
+      '6': ${assets.root}/robotwin/latents/clean/rgb/variant_6
+      '7': ${assets.root}/robotwin/latents/clean/rgb/variant_7
+      '8': ${assets.root}/robotwin/latents/clean/rgb/variant_8
+      '9': ${assets.root}/robotwin/latents/clean/rgb/variant_9
+    base_stream_dataset_provider: uniwave.data.robotwin.robotwin_streams.RoboTwinStreamDataset
+    view: clean
+    rgb_source_identity_path: ${assets.root}/robotwin/identities/rgb/source_identity.json
+    appearance_config:
+      schema: uniwave-robotwin-window-appearance-v4
+      seed: 20261013
+      appearance:
+        total_gate: false
+        brightness:
+        - 0.7
+        - 1.3
+        contrast:
+        - 0.7
+        - 1.3
+        saturation:
+        - 0.7
+        - 1.3
+        gamma:
+        - 0.8
+        - 1.2
+        hue: 0.0
+        rgb_gain:
+          probability: 0.7
+          channel_range:
+          - 0.9
+          - 1.1
+          normalize: divide_by_arithmetic_mean_of_three_gains
+        shadow:
+          probability: 0.7
+          center_x:
+          - 0.0
+          - 1.0
+          center_y:
+          - 0.0
+          - 1.0
+          sigma:
+          - 0.25
+          - 0.6
+          depth:
+          - 0.15
+          - 0.35
+          grid: linspace_0_1_inclusive_per_axis
+          field: 1-depth*exp(-((x-cx)^2+(y-cy)^2)/(2*sigma^2))
+        blur:
+          probability: 0.3
+          sigma_native_pixels:
+          - 0.1
+          - 1.0
+          kernel: 2*round(3*sigma)+1
+          implementation: torchvision.transforms.functional.gaussian_blur
+          padding: torchvision_reflect
+        disabled:
+        - exposure
+        - gaussian_noise
+        - style
+        - fourier
+        - background_replacement
+        order:
+        - rgb_gain
+        - shadow
+        - clamp_0_1
+        - brightness
+        - contrast
+        - saturation
+        - clamp_0_1
+        - gamma
+        - clamp_0_1
+        - blur
+        - geometry
+        - existing_camera_composition
+        contrast_center: current_per_frame_all_CHW_mean
+        grayscale_weights:
+        - 0.2989
+        - 0.587
+        - 0.114
+        arithmetic: FP32_RGB_0_1; no_intermediate_uint8_quantization
+        sharing:
+          all_frames: identical_sampled_parameters_and_fields
+          all_cameras:
+          - brightness
+          - contrast
+          - saturation
+          - gamma
+          - rgb_gain_gate_and_three_gains
+          - shadow_gate
+          - blur_gate_and_sigma
+          per_camera:
+          - shadow_center_sigma_depth
+      geometry:
+        probability_clean: 0.5
+        probability_rand: 0.0
+        camera: cam_high
+        crop_side_scale:
+        - 0.95
+        - 1.0
+        rotation_degrees:
+        - -3.0
+        - 3.0
+        crop_integer_rounding: round_size_and_offset_times_remaining_extent
+        offset_y:
+        - 0.0
+        - 1.0
+        offset_x:
+        - 0.0
+        - 1.0
+        order: crop_resize_rotate_no_expand
+        native_hw:
+        - 240
+        - 320
+        rgb_interpolation: bilinear_align_false_antialias_resize
+        xyz_mask_interpolation: nearest_same_geometry
+        xyz_components: unchanged_original_camera_coordinates
+        rotation_border: rgb_fixed_127.5_of_255_pm_invalid_xyz
+        sharing: all_frames_and_RGB_PM_exact_same_geometry
+        independent_of: all_appearance_component_gates
+      randomness:
+        seed_key:
+        - schema
+        - domain
+        - seed
+        - str(episode_index)
+        - window_control_tick
+        - variant
+        - purpose
+        encoding: json.dumps(list,separators=(comma,colon)); SHA256 first8bytes big-endian;
+          numpy.random.default_rng
+        purposes:
+        - color
+        - rgb_gain
+        - shadow_gate
+        - shadow:cam_high
+        - shadow:cam_left_wrist
+        - shadow:cam_right_wrist
+        - blur
+        - geometry
+        draw_order:
+          color:
+          - brightness
+          - contrast
+          - saturation
+          - gamma
+          rgb_gain:
+          - gate
+          - r
+          - g
+          - b
+          shadow_gate:
+          - gate
+          shadow:camera:
+          - x
+          - y
+          - sigma
+          - depth
+          blur:
+          - gate
+          - sigma
+          geometry:
+          - gate
+          - scale
+          - offset_y
+          - offset_x
+          - angle
+        draw_disabled_component_parameters: true
+        epoch_in_seed: false
+        training_mode_in_seed: false
+      views:
+        clean:
+          domain: robotwin_clean
+          variants:
+          - 0
+          - 1
+          - 2
+          - 3
+          - 4
+          - 5
+          - 6
+          - 7
+          - 8
+          - 9
+        all:
+          clean_domain: robotwin_clean
+          rand_domain: robotwin_rand
+          variants:
+          - 0
+          clean_variant0_shared_with_clean: true
+      sampling:
+        rgb_control_offsets:
+        - 0
+        - 4
+        - 8
+        - 12
+        - 16
+        - 20
+        - 24
+        - 28
+        - 32
+        action_horizon: 32
+        sample_stride: 1
+        tail_policy: fastwam_repeat_last
+        original_population_and_boundaries: unchanged
+      pointmap: geometry_only; never_apply_any_appearance_component
+      domain: robotwin_clean
+      variant: 0
+  val: null
+method_id: uniwave_acwm
+stage_name: acwm
+stage_mode: joint
+evaluation_checkpoints:
+  enabled: true
+  open_loop_every_epochs: 5
+  closed_loop_every_epochs: 5
+  include_stage_final: true
+text_task_ids_path: ${assets.root}/robotwin/text_inventory/used_task_ids.npy
+assets:
+  root: ${oc.env:UNIWAVE_ASSET_ROOT,artifacts}
+  model_root: ${oc.env:UNIWAVE_MODEL_ROOT,models}
+  dataset_root: ${oc.env:UNIWAVE_DATASET_ROOT,datasets/robotwin}

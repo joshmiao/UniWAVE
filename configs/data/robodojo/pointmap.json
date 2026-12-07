@@ -1,0 +1,79 @@
+{
+  "axes": [
+    "right",
+    "down",
+    "forward"
+  ],
+  "cameras": [
+    "cam_head",
+    "cam_left_wrist",
+    "cam_right_wrist"
+  ],
+  "composite_shape_hw": [
+    384,
+    320
+  ],
+  "coordinate_frame": "opencv_camera_xyz_m",
+  "depth_source": "vision/{camera}/approximate_depths",
+  "depth_storage": "uint16_millimeters_camera_z",
+  "extrinsics": "unused_per_camera_local_coordinates",
+  "intrinsics": "stored_hdf5_intrinsic_matrix_at_native_resolution",
+  "invalid_xyz_m": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "latent_frames": 3,
+  "norm_bounds": {
+    "x": [
+      -1.0,
+      1.0
+    ],
+    "y": [
+      -1.0,
+      1.0
+    ],
+    "z": [
+      0,
+      2.0
+    ]
+  },
+  "normalization": "clip_xyz_then_affine_to_minus1_plus1",
+  "pointmap_initial_frame": "predicted_target",
+  "raw_frames": 9,
+  "resample": "native_xyz_then_nearest_floor",
+  "schema": "uniwave-v2-pointmap-domain-v1",
+  "slot_shapes_hw": [
+    [
+      256,
+      320
+    ],
+    [
+      128,
+      160
+    ],
+    [
+      128,
+      160
+    ]
+  ],
+  "source_shape_hw": [
+    480,
+    640
+  ],
+  "valid_depth_m_exclusive": [
+    0.01,
+    2.0
+  ],
+  "video_offsets": [
+    0,
+    4,
+    8,
+    12,
+    16,
+    20,
+    24,
+    28,
+    32
+  ]
+}

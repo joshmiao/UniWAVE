@@ -1,0 +1,13 @@
+# Launch the UniWAVE XPolicyLab server with env_cfg_type=aloha_agilex and
+# robotwin_protocol_path set to the matching verified target protocol.
+policy_name: uniwave_xpolicylab
+policy_server_url: ws://127.0.0.1:9000
+ckpt_setting: uniwave
+task_name: adjust_bottle
+task_config: demo_clean
+instruction_type: unseen
+seed: 7  # Official evaluator starts at100000*(1+seed)=800000.
+eval_num_episodes: 1
+replan_steps: 24
+skip_get_obs_within_replan: true
+request_timeout_s: 600

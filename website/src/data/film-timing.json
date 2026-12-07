@@ -1,0 +1,63 @@
+{
+  "en": {
+    "duration": 275.1,
+    "frames": 8253,
+    "chapters": [
+      {
+        "id": "S01",
+        "label": "Introduction",
+        "start": 0,
+        "duration": 11.0
+      },
+      {
+        "id": "S02",
+        "label": "Motivation",
+        "start": 11.0,
+        "duration": 20.4
+      },
+      {
+        "id": "S03",
+        "label": "Unified framework",
+        "start": 31.4,
+        "duration": 27.43333
+      },
+      {
+        "id": "S04",
+        "label": "Performance",
+        "start": 58.83333,
+        "duration": 21.7
+      },
+      {
+        "id": "S05",
+        "label": "Architecture",
+        "start": 80.53333,
+        "duration": 31.63333
+      },
+      {
+        "id": "S06",
+        "label": "Action encoding",
+        "start": 112.16667,
+        "duration": 49.43333
+      },
+      {
+        "id": "S07",
+        "label": "Benchmarks",
+        "start": 161.6,
+        "duration": 30.73333
+      },
+      {
+        "id": "S08",
+        "label": "Capabilities",
+        "start": 192.33333,
+        "duration": 42.96667
+      },
+      {
+        "id": "S09",
+        "label": "Real robots",
+        "start": 235.3,
+        "duration": 39.8
+      }
+    ],
+    "revision": "cutting-edge-quiet-topics-20261207"
+  }
+}

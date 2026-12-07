@@ -1,0 +1,194 @@
+{
+  "status": "PROPOSED_FIXED_OFFICIAL_URDF_DERIVED_TARGET_PROTOCOL",
+  "derivation": "SAPIEN getGlobalPose=child link pose \u00d7 anchor pose in child; URDF loader axis anchor; RoboTwin global/delta rotation and EE bias\u2212.12",
+  "arms": [
+    {
+      "side": "left",
+      "joint_names": [
+        "fl_joint1",
+        "fl_joint2",
+        "fl_joint3",
+        "fl_joint4",
+        "fl_joint5",
+        "fl_joint6"
+      ],
+      "endpoint_link": "fl_link6",
+      "base_transform": [
+        [
+          0.0,
+          -1.0000000000000002,
+          0.0,
+          0.0
+        ],
+        [
+          1.0000000000000002,
+          0.0,
+          0.0,
+          -0.65
+        ],
+        [
+          0.0,
+          0.0,
+          1.0000000000000002,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "endpoint_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "simulator_joint_anchor_in_child_rotation": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      ],
+      "meaning": "RoboTwin get_ee_pose, not gripper-center TCP"
+    },
+    {
+      "side": "right",
+      "joint_names": [
+        "fr_joint1",
+        "fr_joint2",
+        "fr_joint3",
+        "fr_joint4",
+        "fr_joint5",
+        "fr_joint6"
+      ],
+      "endpoint_link": "fr_link6",
+      "base_transform": [
+        [
+          0.0,
+          -1.0000000000000002,
+          0.0,
+          0.0
+        ],
+        [
+          1.0000000000000002,
+          0.0,
+          0.0,
+          -0.65
+        ],
+        [
+          0.0,
+          0.0,
+          1.0000000000000002,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "endpoint_transform": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "simulator_joint_anchor_in_child_rotation": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0
+        ]
+      ],
+      "meaning": "RoboTwin get_ee_pose, not gripper-center TCP"
+    }
+  ],
+  "reference_files": [
+    {
+      "path": "config.yml",
+      "sha256": "a4f043d2d4b44cca5ec47fb498a3194da3f87ff9530dcbfdcee1539a44423d57"
+    },
+    {
+      "path": "arx5_description_isaac.urdf",
+      "sha256": "097c59fb19a7b482249c6097df8319586ea7cfd268c015516f103b289a7e761a"
+    },
+    {
+      "path": "SAPIEN_urdf_loader.py",
+      "sha256": "51f41a69cfb9757f057662095c36883c141daae4a50415b8f07bfc5064a5f60a"
+    },
+    {
+      "path": "SAPIEN_articulation_link_component.cpp",
+      "sha256": "ad71333dce24cbc15b23ef5a605b011edaaf2b4a300b30de71eb9374decd526c"
+    }
+  ],
+  "original_dataset_source_hdf5_pose_comparison": null,
+  "source_dataset_embodiment_revision": "not established by official asset byte match",
+  "target_semantics": "state=FK(current sampled drive_target14); action=FK(next sampled drive_target14); absolute world, get_ee_pose endpoint, wxyz, gripper ratio unchanged",
+  "time_semantics": "declared metadata50Hz, not established physical control rate",
+  "official_asset_revision": "39b4a57384f28b6ed0ea1118871ae302e67eae38",
+  "pinned_robot_revision": "bf44be51cf5717a5595ce59447f2cf5263d2aa95"
+}

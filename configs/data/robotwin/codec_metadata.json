@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "layout": "xyz,wxyz,g; left,right",
+  "height": 384,
+  "width": 320,
+  "pack_size": 4,
+  "marker_length": 0.14,
+  "sigma_pixels": 3.0,
+  "gripper_background": 0.25,
+  "bounds_min": [
+    [
+      -1.2,
+      -1.32,
+      0.01
+    ],
+    [
+      -0.6,
+      -1.32,
+      0.01
+    ]
+  ],
+  "bounds_max": [
+    [
+      0.61,
+      0.48,
+      1.76
+    ],
+    [
+      1.21,
+      0.48,
+      1.75
+    ]
+  ],
+  "projection_variant": "cyclic_weighted",
+  "projection_order": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      0
+    ]
+  ],
+  "coordinate_fusion": "inverse_pixel_variance"
+}

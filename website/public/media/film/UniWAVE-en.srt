@@ -1,0 +1,247 @@
+1
+00:00:00,360 --> 00:00:05,406
+We introduce UniWAVE, a unified video framework for embodied intelligence.
+
+2
+00:00:05,631 --> 00:00:10,370
+It connects visual prediction and robot control through a shared video representation.
+
+3
+00:00:11,360 --> 00:00:14,495
+Conventional world-action models use numerical actions,
+
+4
+00:00:14,733 --> 00:00:18,528
+often with separate action experts alongside the video model.
+
+5
+00:00:18,948 --> 00:00:25,079
+UniWAVE represents observations, actions, and geometry as unified video streams.
+
+6
+00:00:25,499 --> 00:00:30,780
+A frozen video autoencoder maps all three into one shared latent space.
+
+7
+00:00:31,760 --> 00:00:37,926
+First, shared weights and representation couple video and action during training and prediction,
+
+8
+00:00:38,140 --> 00:00:40,839
+connecting visual forecasting with robot control.
+
+9
+00:00:41,259 --> 00:00:46,046
+Second, a common generation loss keeps the objective consistent across
+
+10
+00:00:46,046 --> 00:00:49,972
+video pretraining, embodied post-training, and reinforcement learning.
+
+11
+00:00:50,392 --> 00:00:55,095
+Third, the video model itself supports robot policies and world modeling,
+
+12
+00:00:55,356 --> 00:00:58,220
+learning both how to act and what happens next.
+
+13
+00:00:59,193 --> 00:01:04,274
+UniWAVE leads the compared RoboDojo baselines with 27.29 overall,
+
+14
+00:01:04,524 --> 00:01:06,928
+without additional embodied pretraining.
+
+15
+00:01:07,348 --> 00:01:13,136
+Thirty-two actions take 0.80 seconds, slightly faster than Fast-WAM,
+
+16
+00:01:13,421 --> 00:01:16,226
+while Action Images takes over twenty-four times longer.
+
+17
+00:01:16,475 --> 00:01:19,917
+This supports responsive closed-loop robot control.
+
+18
+00:01:20,893 --> 00:01:24,477
+Here is the architecture, from observation to action.
+
+19
+00:01:24,897 --> 00:01:28,339
+Two memory frames accompany the current image and robot state.
+
+20
+00:01:28,759 --> 00:01:32,826
+Observed inputs stay clean; future tokens start as noise.
+
+21
+00:01:33,246 --> 00:01:36,475
+Guided by the instruction, the video diffusion transformer
+
+22
+00:01:36,547 --> 00:01:39,919
+jointly denoises vision, action, and geometry.
+
+23
+00:01:40,339 --> 00:01:46,292
+The frozen autoencoder decodes the videos, then action decoding recovers commands.
+
+24
+00:01:46,712 --> 00:01:51,546
+After executing twenty-four actions, the robot observes again and replans.
+
+25
+00:01:52,527 --> 00:01:57,362
+Inspired by Action Images, UniWAVE further simplifies action encoding
+
+26
+00:01:57,362 --> 00:02:03,138
+by directly projecting poses onto three fixed orthogonal virtual planes in robot coordinates,
+
+27
+00:02:03,222 --> 00:02:04,636
+without camera calibration.
+
+28
+00:02:05,056 --> 00:02:07,672
+Three points describe the end-effector pose.
+
+29
+00:02:08,092 --> 00:02:11,192
+Their projections form colored Gaussian markers.
+
+30
+00:02:11,612 --> 00:02:14,842
+Background intensity records the gripper opening.
+
+31
+00:02:15,262 --> 00:02:17,702
+Each frame packs four steps for both arms.
+
+32
+00:02:18,122 --> 00:02:21,964
+Thirty-two future steps compress to just three latent frames.
+
+33
+00:02:22,384 --> 00:02:25,189
+Decoding restores eight future frames
+
+34
+00:02:25,215 --> 00:02:28,975
+and processes all one hundred ninety-two patches in parallel.
+
+35
+00:02:29,395 --> 00:02:35,431
+A convolutional or rule-based decoder reads two-dimensional marker positions and gripper opening.
+
+36
+00:02:35,851 --> 00:02:40,968
+Geometric reconstruction combines these projections into a three-dimensional pose.
+
+37
+00:02:41,960 --> 00:02:49,671
+Across RoboDojo capabilities, UniWAVE exceeds DM0.5 by 2.39 overall points,
+
+38
+00:02:49,767 --> 00:02:51,298
+with the highest precision score.
+
+39
+00:02:51,718 --> 00:02:55,113
+Long-horizon and memory results are also competitive.
+
+40
+00:02:55,533 --> 00:03:00,885
+RoboTwin success averages 63.46 percent with clean-only training,
+
+41
+00:03:01,122 --> 00:03:03,951
+and 94.28 percent with full training.
+
+42
+00:03:04,371 --> 00:03:08,686
+These results show that video priors transfer to robot control
+
+43
+00:03:08,758 --> 00:03:11,716
+without an additional embodied pretraining stage.
+
+44
+00:03:12,693 --> 00:03:16,972
+Changing the conditioning gives the same architecture three capabilities.
+
+45
+00:03:17,392 --> 00:03:22,757
+As a policy, it jointly predicts future observations, actions, and geometry.
+
+46
+00:03:23,176 --> 00:03:27,232
+Action-conditioned world modeling predicts the effects of given actions.
+
+47
+00:03:27,481 --> 00:03:30,793
+Here, training actions are perturbed by fifteen centimeters,
+
+48
+00:03:30,889 --> 00:03:32,998
+then executed in test layouts.
+
+49
+00:03:33,418 --> 00:03:38,134
+UniWAVE follows reference motion more closely than DreamDojo and Cosmos,
+
+50
+00:03:38,206 --> 00:03:40,079
+with less error on a shared scale.
+
+51
+00:03:40,499 --> 00:03:43,163
+Inverse dynamics recovers actions from video.
+
+52
+00:03:43,400 --> 00:03:46,854
+It uses the same perturbed actions and test layouts
+
+53
+00:03:46,938 --> 00:03:49,661
+to evaluate out-of-distribution generalization.
+
+54
+00:03:50,081 --> 00:03:54,678
+Orange predictions closely track the blue ground truth for both arms.
+
+55
+00:03:55,660 --> 00:04:01,508
+Real-robot tests cover packing objects, stacking cups, inserting tubes, and toasting bread.
+
+56
+00:04:01,745 --> 00:04:06,213
+Together, these tasks test bimanual coordination, precise alignment,
+
+57
+00:04:06,332 --> 00:04:09,279
+and physical interaction across multi-step routines.
+
+58
+00:04:09,699 --> 00:04:14,143
+Each pair compares a standard setting with changes to the objects or surroundings.
+
+59
+00:04:14,392 --> 00:04:17,694
+The demonstrations show the policy handling these variations
+
+60
+00:04:17,694 --> 00:04:22,009
+while coordinating grasps, placements, and successive task steps.
+
+61
+00:04:22,429 --> 00:04:26,566
+UniWAVE unifies perception, prediction, and action.
+
+62
+00:04:26,804 --> 00:04:31,472
+Explore the paper, code, models, and demonstrations on the project page.

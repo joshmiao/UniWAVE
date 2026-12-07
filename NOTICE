@@ -1,0 +1,6 @@
+UniWAVE
+Copyright 2026 the UniWAVE authors
+
+Original UniWAVE code and the eight UniWAVE model checkpoints listed in assets/model_index.json are licensed under Apache License 2.0. The checkpoints fine-tune Wan2.2-TI2V-5B and include a UniWAVE-trained Action Image decoder.
+
+This distribution includes modified FastWAM code under its original MIT license (Copyright (c) 2026 The FastWAM Authors). See third_party/licenses/LICENSE-FastWAM-MIT.txt and third_party/licenses/README.md for third-party licenses and attribution. Datasets, simulators, external model components and metric networks retain their upstream terms.

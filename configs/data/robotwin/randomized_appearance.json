@@ -1,0 +1,244 @@
+{
+  "schema": "uniwave-robotwin-window-appearance-v4-rand-geometry-v1",
+  "seed": 20261013,
+  "appearance": {
+    "total_gate": false,
+    "brightness": [
+      0.7,
+      1.3
+    ],
+    "contrast": [
+      0.7,
+      1.3
+    ],
+    "saturation": [
+      0.7,
+      1.3
+    ],
+    "gamma": [
+      0.8,
+      1.2
+    ],
+    "hue": 0.0,
+    "rgb_gain": {
+      "probability": 0.7,
+      "channel_range": [
+        0.9,
+        1.1
+      ],
+      "normalize": "divide_by_arithmetic_mean_of_three_gains"
+    },
+    "shadow": {
+      "probability": 0.7,
+      "center_x": [
+        0.0,
+        1.0
+      ],
+      "center_y": [
+        0.0,
+        1.0
+      ],
+      "sigma": [
+        0.25,
+        0.6
+      ],
+      "depth": [
+        0.15,
+        0.35
+      ],
+      "grid": "linspace_0_1_inclusive_per_axis",
+      "field": "1-depth*exp(-((x-cx)^2+(y-cy)^2)/(2*sigma^2))"
+    },
+    "blur": {
+      "probability": 0.3,
+      "sigma_native_pixels": [
+        0.1,
+        1.0
+      ],
+      "kernel": "2*round(3*sigma)+1",
+      "implementation": "torchvision.transforms.functional.gaussian_blur",
+      "padding": "torchvision_reflect"
+    },
+    "disabled": [
+      "exposure",
+      "gaussian_noise",
+      "style",
+      "fourier",
+      "background_replacement"
+    ],
+    "order": [
+      "rgb_gain",
+      "shadow",
+      "clamp_0_1",
+      "brightness",
+      "contrast",
+      "saturation",
+      "clamp_0_1",
+      "gamma",
+      "clamp_0_1",
+      "blur",
+      "geometry",
+      "existing_camera_composition"
+    ],
+    "contrast_center": "current_per_frame_all_CHW_mean",
+    "grayscale_weights": [
+      0.2989,
+      0.587,
+      0.114
+    ],
+    "arithmetic": "FP32_RGB_0_1; no_intermediate_uint8_quantization",
+    "sharing": {
+      "all_frames": "identical_sampled_parameters_and_fields",
+      "all_cameras": [
+        "brightness",
+        "contrast",
+        "saturation",
+        "gamma",
+        "rgb_gain_gate_and_three_gains",
+        "shadow_gate",
+        "blur_gate_and_sigma"
+      ],
+      "per_camera": [
+        "shadow_center_sigma_depth"
+      ]
+    }
+  },
+  "geometry": {
+    "probability_clean": 0.5,
+    "probability_rand": 0.5,
+    "camera": "cam_high",
+    "crop_side_scale": [
+      0.95,
+      1.0
+    ],
+    "rotation_degrees": [
+      -3.0,
+      3.0
+    ],
+    "crop_integer_rounding": "round_size_and_offset_times_remaining_extent",
+    "offset_y": [
+      0.0,
+      1.0
+    ],
+    "offset_x": [
+      0.0,
+      1.0
+    ],
+    "order": "crop_resize_rotate_no_expand",
+    "native_hw": [
+      240,
+      320
+    ],
+    "rgb_interpolation": "bilinear_align_false_antialias_resize",
+    "xyz_mask_interpolation": "nearest_same_geometry",
+    "xyz_components": "unchanged_original_camera_coordinates",
+    "rotation_border": "rgb_fixed_127.5_of_255_pm_invalid_xyz",
+    "sharing": "all_frames_and_RGB_PM_exact_same_geometry",
+    "independent_of": "all_appearance_component_gates"
+  },
+  "randomness": {
+    "seed_key": [
+      "schema",
+      "domain",
+      "seed",
+      "str(episode_index)",
+      "window_control_tick",
+      "variant",
+      "purpose"
+    ],
+    "encoding": "json.dumps(list,separators=(comma,colon)); SHA256 first8bytes big-endian; numpy.random.default_rng",
+    "purposes": [
+      "color",
+      "rgb_gain",
+      "shadow_gate",
+      "shadow:cam_high",
+      "shadow:cam_left_wrist",
+      "shadow:cam_right_wrist",
+      "blur",
+      "geometry"
+    ],
+    "draw_order": {
+      "color": [
+        "brightness",
+        "contrast",
+        "saturation",
+        "gamma"
+      ],
+      "rgb_gain": [
+        "gate",
+        "r",
+        "g",
+        "b"
+      ],
+      "shadow_gate": [
+        "gate"
+      ],
+      "shadow:camera": [
+        "x",
+        "y",
+        "sigma",
+        "depth"
+      ],
+      "blur": [
+        "gate",
+        "sigma"
+      ],
+      "geometry": [
+        "gate",
+        "scale",
+        "offset_y",
+        "offset_x",
+        "angle"
+      ]
+    },
+    "draw_disabled_component_parameters": true,
+    "epoch_in_seed": false,
+    "training_mode_in_seed": false,
+    "seed_schema": "uniwave-robotwin-window-appearance-v4"
+  },
+  "views": {
+    "clean": {
+      "domain": "robotwin_clean",
+      "variants": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "all": {
+      "clean_domain": "robotwin_clean",
+      "rand_domain": "robotwin_rand",
+      "variants": [
+        0
+      ],
+      "clean_variant0_shared_with_clean": true
+    }
+  },
+  "sampling": {
+    "rgb_control_offsets": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      20,
+      24,
+      28,
+      32
+    ],
+    "action_horizon": 32,
+    "sample_stride": 1,
+    "tail_policy": "fastwam_repeat_last",
+    "original_population_and_boundaries": "unchanged"
+  },
+  "pointmap": "geometry_only; never_apply_any_appearance_component",
+  "domain": "robotwin_rand",
+  "variant": 0
+}

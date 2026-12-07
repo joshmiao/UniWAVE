@@ -1,0 +1,545 @@
+.section.real-section {
+  padding-top: 25px;
+  padding-bottom: 65px;
+  scroll-margin-top: 96px;
+  color: #242424;
+}
+.real-demo-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  margin-bottom: 24px;
+}
+.real-demo-heading h2 {
+  font:
+    700 clamp(29px, 2.7vw, 39px)/1.2 "Comic Neue",
+    sans-serif;
+  margin: 0 0 9px;
+  letter-spacing: -0.025em;
+}
+.real-demo-heading p {
+  font-size: 16px;
+  line-height: 1.4;
+  color: #716c64;
+  margin: 0;
+}
+.real-demo-heading p strong {
+  font-weight: 700;
+  color: #565e60;
+}
+.real-score-pair {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  flex: none;
+}
+.real-score-pair > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.real-score-pair > div > strong {
+  font:
+    700 32px/1 "Comic Neue",
+    sans-serif;
+  color: #427fb3;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.real-score-pair small {
+  font-size: 13px;
+  color: #8e8c82;
+  margin-left: 3px;
+  font-weight: 400;
+}
+.real-score-pair > div > span {
+  color: #79736a;
+  white-space: nowrap;
+}
+.real-gallery-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 20px;
+  color: #8b877d;
+  font-size: 13px;
+}
+.real-gallery-toolbar > span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.real-gallery-toolbar > span > i {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #b1ada5;
+}
+.real-gallery-toolbar strong {
+  color: #70736c;
+  font-weight: 700;
+}
+.real-gallery-toolbar > div {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+.real-gallery-toolbar button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: #e7eef4;
+  color: #4b7395;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 999px;
+  font:
+    700 13px "Comic Neue",
+    sans-serif;
+}
+.real-gallery-toolbar label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.real-gallery-toolbar select {
+  border: 0;
+  background: #eeede6;
+  color: #555e61;
+  font:
+    700 14px "Comic Neue",
+    sans-serif;
+  border-radius: 8px;
+  padding: 6px 10px;
+}
+.real-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 22px;
+}
+.real-clip-card {
+  margin: 0;
+  min-width: 0;
+}
+.real-clip-open {
+  display: block;
+  position: relative;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  background: transparent;
+  width: 100%;
+  cursor: zoom-in;
+  isolation: isolate;
+  transition:
+    box-shadow 0.2s,
+    transform 0.2s;
+}
+.real-clip-open video {
+  display: block;
+  aspect-ratio: 16/9;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: inherit;
+}
+.real-clip-open:hover {
+  box-shadow: 0 7px 22px #243e4826;
+  transform: translateY(-2px);
+}
+.real-clip-open:focus-visible {
+  outline: 3px solid #5b91c1;
+  outline-offset: 4px;
+}
+.real-expand {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fffff9e8;
+  color: #4a646e;
+  opacity: 0;
+  transform: translateY(3px);
+  transition:
+    opacity 0.2s,
+    transform 0.2s;
+}
+.real-clip-open:hover .real-expand,
+.real-clip-open:focus-visible .real-expand {
+  opacity: 1;
+  transform: none;
+}
+.real-clip-card figcaption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 2px 0;
+  font-size: 13px;
+  line-height: 1.3;
+}
+.real-clip-card figcaption strong {
+  font-size: 15px;
+  font-weight: 700;
+  color: #424c4d;
+}
+.real-clip-card figcaption > span {
+  color: #8c877b;
+  text-transform: none;
+  white-space: nowrap;
+}
+.real-lightbox {
+  position: fixed;
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  background: #faf9f3;
+  box-shadow: 0 25px 100px #0004;
+  width: min(1100px, 92vw, calc((90svh - 75px) * 16 / 9));
+  max-width: none;
+  max-height: 92svh;
+  overflow: visible;
+  color: #343b3b;
+}
+.real-lightbox::backdrop {
+  background: #26323b99;
+  backdrop-filter: blur(10px);
+}
+.real-lightbox > header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 15px 19px;
+}
+.real-lightbox > header > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+.real-lightbox strong {
+  font:
+    700 20px/1.2 "Comic Neue",
+    sans-serif;
+}
+.real-lightbox header span {
+  font-size: 12px;
+  color: #8a887d;
+  text-transform: capitalize;
+}
+.real-lightbox label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.real-lightbox select {
+  background: #e8eced;
+  color: #4a667e;
+  border: 0;
+  border-radius: 7px;
+  padding: 7px;
+  font:
+    700 14px "Comic Neue",
+    sans-serif;
+}
+.real-lightbox header button {
+  border: 0;
+  border-radius: 50%;
+  background: #e9eae5;
+  color: #6f7c7e;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+}
+.real-lightbox > video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+  object-fit: contain;
+  border-radius: 0 0 18px 18px;
+  background: transparent;
+}
+@media (max-width: 1000px) {
+  .real-demo-heading {
+    gap: 20px;
+  }
+  .real-demo-heading h2 {
+    font-size: 31px;
+  }
+  .real-score-pair {
+    gap: 15px;
+  }
+  .real-score-pair > div > strong {
+    font-size: 28px;
+  }
+  .real-demo-heading p {
+    font-size: 14px;
+  }
+  .real-gallery {
+    gap: 22px 15px;
+  }
+  .real-clip-card figcaption {
+    flex-direction: column;
+    gap: 4px;
+  }
+}
+@media (max-width: 760px) {
+  .section.real-section {
+    padding-top: 20px;
+    scroll-margin-top: 86px;
+  }
+  .real-demo-heading {
+    display: block;
+  }
+  .real-demo-heading h2 {
+    font-size: 29px;
+  }
+  .real-score-pair {
+    margin-top: 19px;
+    gap: 24px;
+  }
+  .real-score-pair > div {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 7px;
+  }
+  .real-score-pair > div > strong {
+    font-size: 25px;
+  }
+  .real-score-pair > div > span {
+    font-size: 11px;
+  }
+  .real-score-pair small {
+    font-size: 11px;
+  }
+  .real-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 12px;
+  }
+  .real-gallery-toolbar {
+    font-size: 11px;
+    gap: 7px;
+  }
+  .real-gallery-toolbar > div {
+    justify-content: space-between;
+    width: 100%;
+  }
+  .real-clip-card figcaption strong {
+    font-size: 13px;
+  }
+  .real-clip-card figcaption > span {
+    font-size: 11px;
+  }
+  .real-clip-open {
+    border-radius: 10px;
+  }
+  .real-expand {
+    opacity: 1;
+    width: 24px;
+    height: 24px;
+    right: 7px;
+    bottom: 7px;
+  }
+  .real-expand svg {
+    width: 12px;
+  }
+  .real-lightbox > header {
+    padding: 12px;
+    gap: 10px;
+  }
+  .real-lightbox strong {
+    font-size: 17px;
+  }
+  .real-lightbox label > span {
+    display: none;
+  }
+  .real-lightbox header span {
+    font-size: 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .real-clip-open,
+  .real-expand {
+    transition: none;
+  }
+  .real-clip-open:hover {
+    transform: none;
+  }
+}
+
+/* Paired settings make the change in each task easy to compare. */
+.real-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 35px;
+}
+.real-task-row {
+  min-width: 0;
+}
+.real-task-row > header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 30px;
+  margin: 0 0 13px;
+}
+.real-task-row h3 {
+  font:
+    700 21px/1.3 "Comic Neue",
+    sans-serif;
+  margin: 0;
+  color: #3e484a;
+}
+.real-task-row > header p {
+  display: flex;
+  gap: 9px;
+  align-items: baseline;
+  max-width: 48%;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #8a887f;
+  margin: 0;
+}
+.real-task-row > header strong {
+  font-weight: 700;
+  color: #607c91;
+  white-space: nowrap;
+}
+.real-task-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+.real-clip-card figcaption {
+  flex-direction: row;
+}
+.real-clip-card figcaption strong {
+  color: #5a7387;
+  font-size: 14px;
+}
+.real-lightbox > header > div {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.real-lightbox header span {
+  text-transform: none;
+}
+@media (max-width: 760px) {
+  .real-gallery {
+    gap: 26px;
+  }
+  .real-task-pair {
+    gap: 12px;
+  }
+  .real-task-row > header {
+    display: block;
+    margin-bottom: 11px;
+  }
+  .real-task-row h3 {
+    font-size: 18px;
+  }
+  .real-task-row > header p {
+    max-width: none;
+    font-size: 11px;
+    gap: 7px;
+    margin-top: 5px;
+  }
+  .real-lightbox > header > div {
+    gap: 6px;
+  }
+  .real-clip-card figcaption strong {
+    font-size: 12px;
+  }
+}
+
+.real-demo-heading {
+  margin-bottom: 17px;
+}
+.real-score-pair > div {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 7px;
+}
+.real-score-pair > div > strong {
+  font-size: 28px;
+}
+.real-score-pair > div > span {
+  font-size: 12px;
+}
+.real-gallery-toolbar {
+  margin-bottom: 22px;
+}
+.real-clip-card figcaption strong {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+}
+.real-clip-card figcaption b {
+  font-size: 18px;
+  color: #477ea6;
+}
+.real-clip-card figcaption small {
+  font-size: 10px;
+  font-weight: 400;
+  color: #98998e;
+  margin-left: 2px;
+}
+.real-gallery {
+  gap: 28px;
+}
+.real-task-row > header {
+  gap: 15px;
+}
+.real-task-row h3 {
+  font-size: 19px;
+}
+.real-task-row > header p {
+  font-size: 11px;
+}
+@media (max-width: 760px) {
+  .real-score-pair {
+    margin-top: 12px;
+  }
+  .real-gallery-toolbar > span {
+    display: none;
+  }
+  .real-clip-card figcaption strong {
+    gap: 7px;
+  }
+  .real-clip-card figcaption b {
+    font-size: 15px;
+  }
+  .real-task-row h3 {
+    font-size: 17px;
+  }
+}
+
+.real-mobile-protocol {
+  display: none;
+}
+@media (max-width: 760px) {
+  .real-gallery-toolbar {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .real-gallery-toolbar > .real-mobile-protocol {
+    display: block;
+    flex-basis: 100%;
+    margin: 0;
+    font:
+      400 12px/1.4 "Comic Neue",
+      sans-serif;
+    color: #85897e;
+  }
+}

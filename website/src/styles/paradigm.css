@@ -1,0 +1,630 @@
+.paradigm-v2 {
+  scroll-margin-top: 95px;
+}
+.paradigm-v2 .section-heading {
+  max-width: none;
+  margin-bottom: 30px;
+}
+.paradigm-v2 .section-heading h2 {
+  font:
+    700 clamp(31px, 3vw, 44px)/1.2 "Comic Neue",
+    sans-serif;
+  letter-spacing: -0.03em;
+  max-width: none;
+  margin: 0 0 18px;
+}
+.paradigm-v2 .section-heading h2 em {
+  font-style: normal;
+  color: #2786bc;
+}
+.paradigm-v2 .section-intro {
+  font:
+    400 18px/1.65 "Comic Neue",
+    sans-serif;
+  max-width: 950px;
+  color: #72776e;
+}
+.paradigm-v2 .section-intro strong {
+  color: #284e65;
+  font-weight: 550;
+}
+.paradigm-comparison {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.paradigm-comparison article {
+  min-width: 0;
+  border: 0;
+  background: #efefea;
+  border-radius: 21px;
+  padding: 0 12px 15px;
+  overflow: hidden;
+}
+.paradigm-comparison article.unified {
+  background: #e9f0f6;
+}
+.paradigm-card-heading {
+  padding: 24px 20px 14px;
+}
+.paradigm-v2 .paradigm-card-heading h3 {
+  font:
+    700 23px/1.3 "Comic Neue",
+    sans-serif;
+  letter-spacing: -0.025em;
+  margin: 0;
+  color: #292e2c;
+}
+.paradigm-card-heading span {
+  display: block;
+  font:
+    400 16px/1.45 "Comic Neue",
+    sans-serif;
+  color: #7c8277;
+  margin-top: 6px;
+}
+.unified .paradigm-card-heading h3 {
+  color: #1977bd;
+}
+.paradigm-diagram {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  font-family: "Comic Neue", sans-serif;
+}
+.paradigm-output,
+.paradigm-input {
+  font:
+    500 16px "Comic Neue",
+    sans-serif;
+  letter-spacing: -0.15px;
+}
+.paradigm-input {
+  fill: #597889;
+}
+.paradigm-core-label {
+  font:
+    700 25px "Comic Neue",
+    sans-serif;
+  letter-spacing: -0.45px;
+  fill: #2c4e65;
+}
+.paradigm-comparison .diagram-clip {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.paradigm-comparison .diagram-clip video {
+  object-fit: cover;
+}
+.paradigm-principles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  margin: 38px 0 44px;
+  align-items: start;
+}
+.paradigm-principles article {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  column-gap: 13px;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.principle-number {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #dfeef8;
+  color: #287db5;
+  font:
+    500 22px/1 "Comic Neue",
+    sans-serif;
+  margin: 0;
+}
+.principle-objective .principle-number {
+  background: #f8e7d9;
+  color: #ab693e;
+}
+.principle-adaptation .principle-number {
+  background: #ddf0e7;
+  color: #33866d;
+}
+.paradigm-principles h3 {
+  font:
+    700 22px/1.3 "Comic Neue",
+    sans-serif;
+  letter-spacing: -0.025em;
+  margin: 0;
+  color: #292e2c;
+}
+.paradigm-principles p {
+  grid-column: 2;
+  margin: 16px 0 0;
+  font:
+    400 17px/1.7 "Comic Neue",
+    sans-serif;
+  color: #72776e;
+}
+.paradigm-principles strong {
+  font-weight: 550;
+  color: #285e86;
+}
+.principle-objective strong {
+  color: #a35e32;
+}
+.principle-adaptation strong {
+  color: #287b5e;
+}
+
+/* A matched pair: identical outer geometry, context band and data baselines. */
+.paradigm-evidence-v2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  width: calc(100% - 64px);
+  max-width: 1120px;
+  margin: 40px auto 0;
+  padding: 0;
+  border: 0;
+  align-items: stretch;
+}
+.paradigm-evidence-v2 .evidence-card {
+  min-width: 0;
+  padding: 25px 25px 28px;
+  border: 0;
+  border-radius: 18px;
+  background: #efefe9;
+  box-shadow: none;
+}
+.evidence-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 33px;
+}
+.paradigm-v2 .evidence-title h3 {
+  font:
+    700 25px/1.2 "Comic Neue",
+    sans-serif;
+  letter-spacing: -0.035em;
+  color: #1b1b1b;
+  margin: 0;
+  white-space: nowrap;
+}
+.evidence-title > span {
+  font:
+    400 13px/1.3 "Comic Neue",
+    sans-serif;
+  color: #75746e;
+  white-space: nowrap;
+}
+.evidence-context {
+  height: 132px;
+}
+.performance-context {
+  display: flex;
+  align-items: center;
+}
+.evidence-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  padding: 4px;
+  border-radius: 10px;
+  background: #f0eee8;
+}
+.evidence-tabs button {
+  flex: 1;
+  font:
+    500 13px/1.3 "Comic Neue",
+    sans-serif;
+  padding: 11px 7px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #66655e;
+  white-space: nowrap;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.evidence-tabs button:hover {
+  color: #171717;
+  background: #e5e1d8;
+}
+.evidence-tabs button[aria-pressed="true"] {
+  background: #222;
+  color: #fffefa;
+}
+.evidence-chart-heading,
+.latency-table-heading {
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font:
+    450 13px/1.3 "Comic Neue",
+    sans-serif;
+  color: #74736d;
+  padding: 0 0 10px;
+  border: 0;
+}
+.evidence-chart-heading span:last-child {
+  text-align: right;
+}
+.evidence-bars {
+  height: 242px;
+  display: grid;
+  grid-template-rows: repeat(5, 1fr);
+  gap: 9px;
+}
+.evidence-bar-row {
+  display: grid;
+  grid-template-columns: 106px 1fr;
+  gap: 11px;
+  align-items: center;
+  font:
+    500 16px/1.3 "Comic Neue",
+    sans-serif;
+  color: #252525;
+}
+.evidence-bar-row > div {
+  position: relative;
+  height: 35px;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.evidence-bar-row i {
+  height: 100%;
+  display: block;
+  border-radius: 6px;
+  background: #e0e0d9;
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.evidence-bar-row b {
+  position: absolute;
+  left: 10px;
+  font:
+    550 15px "Comic Neue",
+    sans-serif;
+  color: #33342f;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.evidence-bar-row.ours > span {
+  font-weight: 650;
+  color: #191919;
+}
+.evidence-bar-row.ours i {
+  background: #4a8cd1;
+}
+.evidence-bar-row.ours b {
+  color: #fff;
+}
+.evidence-method {
+  position: relative;
+  cursor: help;
+  outline-offset: 4px;
+}
+.latency-context {
+  padding-top: 13px;
+}
+.latency-lead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+.latency-lead > strong {
+  font:
+    500 45px/1.08 "Comic Neue",
+    sans-serif;
+  letter-spacing: -0.04em;
+  color: #202020;
+  white-space: nowrap;
+}
+.latency-lead > strong > span {
+  font-size: 23px;
+  letter-spacing: -0.02em;
+}
+.latency-context p {
+  margin: 8px 0 0;
+  max-width: 440px;
+  font:
+    400 13.5px/1.5 "Comic Neue",
+    sans-serif;
+  color: #6a6962;
+}
+.latency-replay {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 12px;
+  min-height: 35px;
+  border: 0;
+  border-radius: 7px;
+  background: #eeece6;
+  color: #373731;
+  font:
+    500 13px/1.3 "Comic Neue",
+    sans-serif;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+  white-space: nowrap;
+}
+.latency-replay:hover {
+  background: #ddd9cf;
+  transform: translateY(-1px);
+}
+.latency-table {
+  border: 0;
+  font-variant-numeric: tabular-nums;
+}
+.latency-table-heading,
+.latency-table-row {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr 1fr;
+  gap: 9px;
+  padding-inline: 14px;
+}
+.latency-table-heading span:not(:first-child),
+.latency-table-row strong {
+  text-align: right;
+}
+.latency-table-body {
+  height: 242px;
+  display: grid;
+  grid-template-rows: repeat(3, 1fr);
+  gap: 9px;
+}
+.latency-table-row {
+  position: relative;
+  isolation: isolate;
+  align-items: center;
+  border: 0;
+  border-radius: 8px;
+  background: #f5f4ee;
+  font:
+    500 17px/1.3 "Comic Neue",
+    sans-serif;
+  color: #292a26;
+}
+.latency-table-row strong {
+  position: relative;
+  z-index: 1;
+  font:
+    500 22px/1.2 "Comic Neue",
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: #33342e;
+  white-space: nowrap;
+}
+.latency-table-row.ours .latency-name,
+.latency-table-row.ours strong {
+  font-weight: 650;
+  color: #222;
+}
+.latency-name {
+  position: relative;
+  z-index: 1;
+  white-space: nowrap;
+}
+.latency-row-fill {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  border-radius: inherit;
+  background: #e5e5dd;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.latency-row-fill.is-running {
+  animation: latency-wash var(--duration) linear forwards;
+}
+.ours .latency-row-fill {
+  background: #d9e8f8;
+}
+.latency-table-row.is-complete::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  border-radius: inherit;
+  background: #fffefa;
+  pointer-events: none;
+  animation: latency-completion-flash 0.55s ease-out both;
+}
+@keyframes latency-wash {
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes latency-completion-flash {
+  0% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* White annotation cards use the same ink outline as the citation panel. */
+
+@media (max-width: 1200px) {
+  .paradigm-evidence-v2 {
+    gap: 20px;
+    width: calc(100% - 24px);
+  }
+  .paradigm-evidence-v2 .evidence-card {
+    padding: 22px 20px 25px;
+  }
+  .paradigm-v2 .evidence-title h3 {
+    font-size: 23px;
+  }
+  .evidence-title > span {
+    font-size: 12px;
+  }
+  .paradigm-principles {
+    gap: 22px;
+  }
+  .paradigm-principles h3 {
+    font-size: 20px;
+  }
+  .paradigm-principles p {
+    grid-column: 1/-1;
+    font-size: 16px;
+  }
+  .evidence-bar-row {
+    grid-template-columns: 98px 1fr;
+    gap: 8px;
+  }
+  .latency-table-row {
+    font-size: 16px;
+  }
+  .latency-table-row strong {
+    font-size: 21px;
+  }
+}
+@media (max-width: 1050px) and (min-width: 761px) {
+  .paradigm-evidence-v2 {
+    width: 100%;
+    gap: 18px;
+  }
+  .paradigm-evidence-v2 .evidence-card {
+    padding: 20px 16px 23px;
+  }
+  .evidence-title {
+    flex-wrap: wrap;
+    align-content: flex-start;
+    min-height: 54px;
+    gap: 4px;
+  }
+  .evidence-title > span {
+    flex-basis: 100%;
+  }
+  .evidence-tabs button {
+    font-size: 11.5px;
+    padding: 10px 5px;
+  }
+  .evidence-bar-row {
+    grid-template-columns: 91px 1fr;
+    gap: 7px;
+    font-size: 15px;
+  }
+  .latency-context p {
+    font-size: 12.5px;
+  }
+  .latency-table-heading,
+  .latency-table-row {
+    padding-inline: 10px;
+    gap: 7px;
+  }
+  .latency-table-row strong {
+    font-size: 20px;
+  }
+  .latency-table-row {
+    font-size: 15px;
+  }
+}
+@media (max-width: 760px) {
+  .paradigm-comparison {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .paradigm-principles {
+    grid-template-columns: 1fr;
+    gap: 27px;
+  }
+  .paradigm-principles h3 {
+    font-size: 22px;
+  }
+  .paradigm-principles p {
+    grid-column: 2;
+    margin-top: 9px;
+    font-size: 17px;
+  }
+  .paradigm-evidence-v2 {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    width: 100%;
+    max-width: 550px;
+  }
+  .paradigm-v2 .evidence-title h3 {
+    font-size: 25px;
+  }
+  .evidence-title > span {
+    font-size: 13px;
+  }
+  .evidence-tabs button {
+    font-size: 14px;
+    padding: 11px 7px;
+  }
+  .performance-context {
+    height: 95px;
+  }
+  .paradigm-v2 .section-intro {
+    font-size: 17px;
+  }
+  .paradigm-v2 .section-heading h2 {
+    font-size: 33px;
+  }
+  .latency-table-row {
+    font-size: 18px;
+  }
+}
+@media (max-width: 430px) {
+  .paradigm-v2 .evidence-title h3 {
+    font-size: 22px;
+  }
+  .evidence-title > span {
+    font-size: 11px;
+  }
+  .paradigm-evidence-v2 .evidence-card {
+    padding: 22px 16px;
+  }
+  .evidence-tabs {
+    gap: 2px;
+    padding: 3px;
+  }
+  .evidence-tabs button {
+    font-size: 12px;
+    padding: 10px 5px;
+  }
+  .evidence-bar-row {
+    grid-template-columns: 94px 1fr;
+    gap: 8px;
+  }
+  .latency-table-row {
+    font-size: 16px;
+  }
+  .latency-table-row strong {
+    font-size: 21px;
+  }
+  .latency-table-heading,
+  .latency-table-row {
+    padding-inline: 10px;
+    gap: 7px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .paradigm-v2 * {
+    transition: none !important;
+  }
+  .latency-row-fill.is-running {
+    animation: none;
+    transform: scaleX(1);
+  }
+  .latency-table-row.is-complete::after {
+    display: none;
+  }
+}

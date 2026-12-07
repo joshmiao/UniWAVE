@@ -1,0 +1,35 @@
+runtime:
+  source_root: ${UNIWAVE_SOURCE_ROOT}
+  robotwin_root: ${ROBOTWIN_ROOT}
+  output_root: ${ROBOTWIN_OUTPUT_ROOT}
+  model_python: ${UNIWAVE_PYTHON}
+  simulator_python: ${ROBOTWIN_PYTHON}
+  worker_cpu_threads: 1
+  max_attempts: 2
+  server_start_timeout_s: 1800
+  task_timeout_s: 14400
+evaluation:
+  uniwave_config: ${UNIWAVE_CONFIG}
+  checkpoint: ${UNIWAVE_CHECKPOINT}
+  target_protocol: ${UNIWAVE_TARGET_PROTOCOL}
+  decoder: cnn
+  decoder_checkpoint: null
+  tasks: [adjust_bottle]
+  task_configs: [demo_clean, demo_randomized]
+  instruction_type: unseen
+  eval_num_episodes: 100
+  episode_seedbank:
+    schema: physical-wm-episode-seedbank-v1
+    base_seed: 800000
+    stride: 100000
+  environment_seed: 42
+  policy_seed: 42
+  replan_steps: 24
+  num_inference_steps: 10
+  skip_get_obs_within_replan: true
+batch:
+  gpu_ids: [0]
+  workers_per_gpu: 5
+  max_batch_size: 5
+  max_wait_ms: 100
+  base_port: 8765

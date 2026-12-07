@@ -1,0 +1,33 @@
+{
+  "height": 384,
+  "width": 320,
+  "pack_size": 4,
+  "marker_length": 0.14,
+  "sigma_pixels": 3.0,
+  "gripper_background": 0.25,
+  "bounds_min": [
+    [
+      -1.19,
+      -1.34,
+      0.0
+    ],
+    [
+      -0.59,
+      -1.34,
+      0.0
+    ]
+  ],
+  "bounds_max": [
+    [
+      0.59,
+      0.44,
+      1.73
+    ],
+    [
+      1.19,
+      0.44,
+      1.73
+    ]
+  ],
+  "projection_variant": "cyclic_weighted"
+}

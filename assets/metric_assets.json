@@ -1,0 +1,27 @@
+{
+  "schema": "uniwave-metric-assets-v1",
+  "assets": [
+    {
+      "id": "lpips_alexnet_backbone",
+      "url": "https://download.pytorch.org/models/alexnet-owt-7be5be79.pth",
+      "path": "torch_hub/checkpoints/alexnet-owt-7be5be79.pth",
+      "sha256_prefix": "7be5be79",
+      "source": "torchvision.models.AlexNet_Weights.IMAGENET1K_V1",
+      "license_reference": "https://github.com/pytorch/vision/blob/main/LICENSE"
+    },
+    {
+      "id": "fvd_i3d400",
+      "url": "https://www.dropbox.com/s/ge9e5ujwgetktms/i3d_torchscript.pt?dl=1",
+      "path": "i3d/i3d_torchscript.pt",
+      "sha256": "bec6519f66ea534e953026b4ae2c65553c17bf105611c746d904657e5860a5e2",
+      "source": "https://github.com/universome/stylegan-v/tree/3fecd69c602e1cda204357201461c0fb0a634909",
+      "license_reference": "https://github.com/universome/stylegan-v/blob/3fecd69c602e1cda204357201461c0fb0a634909/LICENSE.txt"
+    }
+  ],
+  "package_assets": {
+    "lpips_calibration": "lpips==0.1.4 ships weights/v0.1/alex.pth; runtime records its SHA256",
+    "ssim": "pytorch-msssim==1.0.0; win_size11, sigma1.5, K=[0.01,0.03], data_range1, nonnegative_ssim=false"
+  },
+  "runtime_downloads": false,
+  "redistributed_weights": false
+}

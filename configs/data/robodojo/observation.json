@@ -1,0 +1,12 @@
+{
+  "schema": "uniwave-dojo-window-hue-v1",
+  "domain": "dojo",
+  "seed": 20261010,
+  "probability": 0.8,
+  "variant": 0,
+  "brightness": 0.3,
+  "contrast": 0.3,
+  "saturation": 0.3,
+  "gamma": 0.15,
+  "hue": 0.03
+}

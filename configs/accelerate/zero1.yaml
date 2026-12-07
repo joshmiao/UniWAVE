@@ -1,0 +1,16 @@
+# Launch from the repository root; override --num_processes for your allocation.
+compute_environment: LOCAL_MACHINE
+debug: false
+distributed_type: DEEPSPEED
+deepspeed_config:
+  deepspeed_config_file: configs/accelerate/zero1.json
+  zero3_init_flag: false
+# The training recipe and Accelerator select BF16; do not override DS precision here.
+mixed_precision: null
+machine_rank: 0
+main_training_function: main
+num_machines: 1
+num_processes: 1
+rdzv_backend: static
+same_network: true
+use_cpu: false

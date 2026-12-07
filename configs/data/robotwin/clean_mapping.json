@@ -1,0 +1,675 @@
+{
+  "status": "UPSTREAM_DEFAULT_ORDER_INFERENCE_NOT_ACTUAL_COMMAND_RECEIPT",
+  "source_revision": "bee164afe94041d8c3d7dd1203725c41163fc3f4",
+  "task_map": {
+    "path": "task_episode_map.json",
+    "sha256": "baef60231675efbb4d3bde382fcb95cb37deb7ab341d9929d8ec91022525c0cb"
+  },
+  "tasks": [
+    {
+      "task": "adjust_bottle",
+      "task_episode_start": 0,
+      "task_episode_end": 549,
+      "randomized_default_candidate": [
+        0,
+        499
+      ],
+      "clean_default_candidate": [
+        500,
+        549
+      ]
+    },
+    {
+      "task": "beat_block_hammer",
+      "task_episode_start": 550,
+      "task_episode_end": 1099,
+      "randomized_default_candidate": [
+        550,
+        1049
+      ],
+      "clean_default_candidate": [
+        1050,
+        1099
+      ]
+    },
+    {
+      "task": "blocks_ranking_rgb",
+      "task_episode_start": 1100,
+      "task_episode_end": 1649,
+      "randomized_default_candidate": [
+        1100,
+        1599
+      ],
+      "clean_default_candidate": [
+        1600,
+        1649
+      ]
+    },
+    {
+      "task": "put_object_cabinet",
+      "task_episode_start": 1650,
+      "task_episode_end": 2199,
+      "randomized_default_candidate": [
+        1650,
+        2149
+      ],
+      "clean_default_candidate": [
+        2150,
+        2199
+      ]
+    },
+    {
+      "task": "click_alarmclock",
+      "task_episode_start": 2200,
+      "task_episode_end": 2749,
+      "randomized_default_candidate": [
+        2200,
+        2699
+      ],
+      "clean_default_candidate": [
+        2700,
+        2749
+      ]
+    },
+    {
+      "task": "click_bell",
+      "task_episode_start": 2750,
+      "task_episode_end": 3299,
+      "randomized_default_candidate": [
+        2750,
+        3249
+      ],
+      "clean_default_candidate": [
+        3250,
+        3299
+      ]
+    },
+    {
+      "task": "dump_bin_bigbin",
+      "task_episode_start": 3300,
+      "task_episode_end": 3849,
+      "randomized_default_candidate": [
+        3300,
+        3799
+      ],
+      "clean_default_candidate": [
+        3800,
+        3849
+      ]
+    },
+    {
+      "task": "grab_roller",
+      "task_episode_start": 3850,
+      "task_episode_end": 4399,
+      "randomized_default_candidate": [
+        3850,
+        4349
+      ],
+      "clean_default_candidate": [
+        4350,
+        4399
+      ]
+    },
+    {
+      "task": "handover_block",
+      "task_episode_start": 4400,
+      "task_episode_end": 4949,
+      "randomized_default_candidate": [
+        4400,
+        4899
+      ],
+      "clean_default_candidate": [
+        4900,
+        4949
+      ]
+    },
+    {
+      "task": "handover_mic",
+      "task_episode_start": 4950,
+      "task_episode_end": 5499,
+      "randomized_default_candidate": [
+        4950,
+        5449
+      ],
+      "clean_default_candidate": [
+        5450,
+        5499
+      ]
+    },
+    {
+      "task": "hanging_mug",
+      "task_episode_start": 5500,
+      "task_episode_end": 6049,
+      "randomized_default_candidate": [
+        5500,
+        5999
+      ],
+      "clean_default_candidate": [
+        6000,
+        6049
+      ]
+    },
+    {
+      "task": "lift_pot",
+      "task_episode_start": 6050,
+      "task_episode_end": 6599,
+      "randomized_default_candidate": [
+        6050,
+        6549
+      ],
+      "clean_default_candidate": [
+        6550,
+        6599
+      ]
+    },
+    {
+      "task": "move_can_pot",
+      "task_episode_start": 6600,
+      "task_episode_end": 7149,
+      "randomized_default_candidate": [
+        6600,
+        7099
+      ],
+      "clean_default_candidate": [
+        7100,
+        7149
+      ]
+    },
+    {
+      "task": "move_pillbottle_pad",
+      "task_episode_start": 7150,
+      "task_episode_end": 7699,
+      "randomized_default_candidate": [
+        7150,
+        7649
+      ],
+      "clean_default_candidate": [
+        7650,
+        7699
+      ]
+    },
+    {
+      "task": "move_playingcard_away",
+      "task_episode_start": 7700,
+      "task_episode_end": 8249,
+      "randomized_default_candidate": [
+        7700,
+        8199
+      ],
+      "clean_default_candidate": [
+        8200,
+        8249
+      ]
+    },
+    {
+      "task": "move_stapler_pad",
+      "task_episode_start": 8250,
+      "task_episode_end": 8799,
+      "randomized_default_candidate": [
+        8250,
+        8749
+      ],
+      "clean_default_candidate": [
+        8750,
+        8799
+      ]
+    },
+    {
+      "task": "open_laptop",
+      "task_episode_start": 8800,
+      "task_episode_end": 9349,
+      "randomized_default_candidate": [
+        8800,
+        9299
+      ],
+      "clean_default_candidate": [
+        9300,
+        9349
+      ]
+    },
+    {
+      "task": "open_microwave",
+      "task_episode_start": 9350,
+      "task_episode_end": 9899,
+      "randomized_default_candidate": [
+        9350,
+        9849
+      ],
+      "clean_default_candidate": [
+        9850,
+        9899
+      ]
+    },
+    {
+      "task": "pick_diverse_bottles",
+      "task_episode_start": 9900,
+      "task_episode_end": 10449,
+      "randomized_default_candidate": [
+        9900,
+        10399
+      ],
+      "clean_default_candidate": [
+        10400,
+        10449
+      ]
+    },
+    {
+      "task": "pick_dual_bottles",
+      "task_episode_start": 10450,
+      "task_episode_end": 10999,
+      "randomized_default_candidate": [
+        10450,
+        10949
+      ],
+      "clean_default_candidate": [
+        10950,
+        10999
+      ]
+    },
+    {
+      "task": "place_a2b_left",
+      "task_episode_start": 11000,
+      "task_episode_end": 11549,
+      "randomized_default_candidate": [
+        11000,
+        11499
+      ],
+      "clean_default_candidate": [
+        11500,
+        11549
+      ]
+    },
+    {
+      "task": "place_a2b_right",
+      "task_episode_start": 11550,
+      "task_episode_end": 12099,
+      "randomized_default_candidate": [
+        11550,
+        12049
+      ],
+      "clean_default_candidate": [
+        12050,
+        12099
+      ]
+    },
+    {
+      "task": "place_bread_basket",
+      "task_episode_start": 12100,
+      "task_episode_end": 12649,
+      "randomized_default_candidate": [
+        12100,
+        12599
+      ],
+      "clean_default_candidate": [
+        12600,
+        12649
+      ]
+    },
+    {
+      "task": "place_bread_skillet",
+      "task_episode_start": 12650,
+      "task_episode_end": 13199,
+      "randomized_default_candidate": [
+        12650,
+        13149
+      ],
+      "clean_default_candidate": [
+        13150,
+        13199
+      ]
+    },
+    {
+      "task": "place_burger_fries",
+      "task_episode_start": 13200,
+      "task_episode_end": 13749,
+      "randomized_default_candidate": [
+        13200,
+        13699
+      ],
+      "clean_default_candidate": [
+        13700,
+        13749
+      ]
+    },
+    {
+      "task": "place_can_basket",
+      "task_episode_start": 13750,
+      "task_episode_end": 14299,
+      "randomized_default_candidate": [
+        13750,
+        14249
+      ],
+      "clean_default_candidate": [
+        14250,
+        14299
+      ]
+    },
+    {
+      "task": "place_cans_plasticbox",
+      "task_episode_start": 14300,
+      "task_episode_end": 14849,
+      "randomized_default_candidate": [
+        14300,
+        14799
+      ],
+      "clean_default_candidate": [
+        14800,
+        14849
+      ]
+    },
+    {
+      "task": "place_container_plate",
+      "task_episode_start": 14850,
+      "task_episode_end": 15399,
+      "randomized_default_candidate": [
+        14850,
+        15349
+      ],
+      "clean_default_candidate": [
+        15350,
+        15399
+      ]
+    },
+    {
+      "task": "place_dual_shoes",
+      "task_episode_start": 15400,
+      "task_episode_end": 15949,
+      "randomized_default_candidate": [
+        15400,
+        15899
+      ],
+      "clean_default_candidate": [
+        15900,
+        15949
+      ]
+    },
+    {
+      "task": "place_empty_cup",
+      "task_episode_start": 15950,
+      "task_episode_end": 16499,
+      "randomized_default_candidate": [
+        15950,
+        16449
+      ],
+      "clean_default_candidate": [
+        16450,
+        16499
+      ]
+    },
+    {
+      "task": "place_fan",
+      "task_episode_start": 16500,
+      "task_episode_end": 17049,
+      "randomized_default_candidate": [
+        16500,
+        16999
+      ],
+      "clean_default_candidate": [
+        17000,
+        17049
+      ]
+    },
+    {
+      "task": "place_mouse_pad",
+      "task_episode_start": 17050,
+      "task_episode_end": 17599,
+      "randomized_default_candidate": [
+        17050,
+        17549
+      ],
+      "clean_default_candidate": [
+        17550,
+        17599
+      ]
+    },
+    {
+      "task": "place_object_basket",
+      "task_episode_start": 17600,
+      "task_episode_end": 18149,
+      "randomized_default_candidate": [
+        17600,
+        18099
+      ],
+      "clean_default_candidate": [
+        18100,
+        18149
+      ]
+    },
+    {
+      "task": "place_object_scale",
+      "task_episode_start": 18150,
+      "task_episode_end": 18699,
+      "randomized_default_candidate": [
+        18150,
+        18649
+      ],
+      "clean_default_candidate": [
+        18650,
+        18699
+      ]
+    },
+    {
+      "task": "place_object_stand",
+      "task_episode_start": 18700,
+      "task_episode_end": 19249,
+      "randomized_default_candidate": [
+        18700,
+        19199
+      ],
+      "clean_default_candidate": [
+        19200,
+        19249
+      ]
+    },
+    {
+      "task": "place_phone_stand",
+      "task_episode_start": 19250,
+      "task_episode_end": 19799,
+      "randomized_default_candidate": [
+        19250,
+        19749
+      ],
+      "clean_default_candidate": [
+        19750,
+        19799
+      ]
+    },
+    {
+      "task": "place_shoe",
+      "task_episode_start": 19800,
+      "task_episode_end": 20349,
+      "randomized_default_candidate": [
+        19800,
+        20299
+      ],
+      "clean_default_candidate": [
+        20300,
+        20349
+      ]
+    },
+    {
+      "task": "press_stapler",
+      "task_episode_start": 20350,
+      "task_episode_end": 20899,
+      "randomized_default_candidate": [
+        20350,
+        20849
+      ],
+      "clean_default_candidate": [
+        20850,
+        20899
+      ]
+    },
+    {
+      "task": "put_bottles_dustbin",
+      "task_episode_start": 20900,
+      "task_episode_end": 21449,
+      "randomized_default_candidate": [
+        20900,
+        21399
+      ],
+      "clean_default_candidate": [
+        21400,
+        21449
+      ]
+    },
+    {
+      "task": "blocks_ranking_size",
+      "task_episode_start": 21450,
+      "task_episode_end": 21999,
+      "randomized_default_candidate": [
+        21450,
+        21949
+      ],
+      "clean_default_candidate": [
+        21950,
+        21999
+      ]
+    },
+    {
+      "task": "rotate_qrcode",
+      "task_episode_start": 22000,
+      "task_episode_end": 22549,
+      "randomized_default_candidate": [
+        22000,
+        22499
+      ],
+      "clean_default_candidate": [
+        22500,
+        22549
+      ]
+    },
+    {
+      "task": "scan_object",
+      "task_episode_start": 22550,
+      "task_episode_end": 23099,
+      "randomized_default_candidate": [
+        22550,
+        23049
+      ],
+      "clean_default_candidate": [
+        23050,
+        23099
+      ]
+    },
+    {
+      "task": "shake_bottle",
+      "task_episode_start": 23100,
+      "task_episode_end": 23649,
+      "randomized_default_candidate": [
+        23100,
+        23599
+      ],
+      "clean_default_candidate": [
+        23600,
+        23649
+      ]
+    },
+    {
+      "task": "shake_bottle_horizontally",
+      "task_episode_start": 23650,
+      "task_episode_end": 24199,
+      "randomized_default_candidate": [
+        23650,
+        24149
+      ],
+      "clean_default_candidate": [
+        24150,
+        24199
+      ]
+    },
+    {
+      "task": "stack_blocks_three",
+      "task_episode_start": 24200,
+      "task_episode_end": 24749,
+      "randomized_default_candidate": [
+        24200,
+        24699
+      ],
+      "clean_default_candidate": [
+        24700,
+        24749
+      ]
+    },
+    {
+      "task": "stack_blocks_two",
+      "task_episode_start": 24750,
+      "task_episode_end": 25299,
+      "randomized_default_candidate": [
+        24750,
+        25249
+      ],
+      "clean_default_candidate": [
+        25250,
+        25299
+      ]
+    },
+    {
+      "task": "stack_bowls_three",
+      "task_episode_start": 25300,
+      "task_episode_end": 25849,
+      "randomized_default_candidate": [
+        25300,
+        25799
+      ],
+      "clean_default_candidate": [
+        25800,
+        25849
+      ]
+    },
+    {
+      "task": "stack_bowls_two",
+      "task_episode_start": 25850,
+      "task_episode_end": 26399,
+      "randomized_default_candidate": [
+        25850,
+        26349
+      ],
+      "clean_default_candidate": [
+        26350,
+        26399
+      ]
+    },
+    {
+      "task": "stamp_seal",
+      "task_episode_start": 26400,
+      "task_episode_end": 26949,
+      "randomized_default_candidate": [
+        26400,
+        26899
+      ],
+      "clean_default_candidate": [
+        26900,
+        26949
+      ]
+    },
+    {
+      "task": "turn_switch",
+      "task_episode_start": 26950,
+      "task_episode_end": 27499,
+      "randomized_default_candidate": [
+        26950,
+        27449
+      ],
+      "clean_default_candidate": [
+        27450,
+        27499
+      ]
+    }
+  ],
+  "candidate_clean_count": 2500,
+  "candidate_randomized_count": 25000,
+  "not_registered_for_training": true,
+  "release_provenance": {
+    "selection_source_sha256": "18d4900405c6da971d49447c0ae67574082c8ae09121610bfc85fe80efc0e5b2",
+    "mapping_source_sha256": "50262af61555dec8d7a4c26245bcb09dabb7932cd793cef8646c3061fd409172",
+    "source_label": "upstream-default + visual-check inference; not official per-episode labels",
+    "accepted_utc": "2026-10-08T05:29:03.578649+00:00",
+    "basis": "Publisher default randomized500 then clean50 conversion order, all50 task numeric boundaries, and24 head frames around the boundary in3 representative tasks",
+    "mapping_status": "Engineering inference accepted for this campaign; not official per-episode labels or recovered historical conversion command",
+    "scope": "Clean2500 episode selection for augmentation and Clean-only CNN/world-model training; raw data and All27500 remain unchanged",
+    "clean_ids_file": "clean_episode_ids.json",
+    "clean_ids_sha256": "48f3ee5af2957d6249f2aa9d6a52ebfacebc9aa918b99fce4bc54c2f5ff0c3f5",
+    "clean_ids_unchanged_from_accepted_selection": true
+  }
+}
