@@ -78,14 +78,9 @@
   filter: saturate(0.65);
 }
 .resource-code {
-  color: #8c8b85;
-  cursor: default;
-  border-color: #dfded8;
-}
-.resource-code small {
-  font-weight: 400;
-  font-size: 14px;
-  margin-left: 2px;
+  --button-fill: #e7e9ec;
+  --button-ink: #24292f;
+  --button-line: #b6bcc4;
 }
 a.resource-link:hover::before,
 a.resource-link:focus-visible::before {

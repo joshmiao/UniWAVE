@@ -35,7 +35,7 @@ export function ResourceLinks({
           rel="noreferrer"
           aria-label="UniWAVE code on GitHub"
         >
-          <span className="resource-icon">
+          <span className="resource-icon" aria-hidden="true">
             <Github size={28} />
           </span>
           <span>Code</span>

@@ -24,7 +24,7 @@ export default function Citation() {
           If you find UniWAVE useful in your research, please consider citing
           our work.
         </p>
-        <ResourceLinks />
+        <ResourceLinks showCode />
       </div>
       <div className="citation-code">
         <div>
