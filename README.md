@@ -15,7 +15,7 @@ Ziyu Wang<sup>1</sup> · Bohai Gu<sup>1</sup> · Haodong Wang<sup>1</sup> · Guo
 
 <p>
   <a href="https://joshmiao.github.io/UniWAVE/"><img src="https://img.shields.io/badge/Project-Website-3178C6?style=flat-square&amp;logo=googlechrome&amp;logoColor=white" alt="Project website"></a>
-  <a href="https://github.com/joshmiao/UniWAVE" title="The arXiv link will be added when available"><img src="https://img.shields.io/badge/arXiv-Paper-B31B1B?style=flat-square&amp;logo=arxiv&amp;logoColor=white" alt="arXiv paper"></a>
+  <a href="https://arxiv.org/pdf/2612.11656"><img src="https://img.shields.io/badge/arXiv-2612.11656-B31B1B?style=flat-square&amp;logo=arxiv&amp;logoColor=white" alt="arXiv paper"></a>
   <a href="https://huggingface.co/joshmiao/UniWAVE"><img src="https://img.shields.io/badge/Hugging_Face-Models-FFD21E?style=flat-square&amp;logo=huggingface&amp;logoColor=black" alt="Hugging Face models"></a>
   <a href="https://github.com/joshmiao/UniWAVE"><img src="https://img.shields.io/badge/GitHub-Code-181717?style=flat-square&amp;logo=github&amp;logoColor=white" alt="GitHub code"></a>
 </p>
@@ -40,7 +40,7 @@ Ziyu Wang<sup>1</sup> · Bohai Gu<sup>1</sup> · Haodong Wang<sup>1</sup> · Guo
 <a id="news"></a>
 ## 📢 News
 
-- **December 2026** — 🎉 We release the [paper](https://joshmiao.github.io/UniWAVE/paper/UniWAVE.pdf), [code](https://github.com/joshmiao/UniWAVE) and [pretrained models](https://huggingface.co/joshmiao/UniWAVE). Check them out!
+- **December 2026** — 🎉 We release the [paper](https://arxiv.org/pdf/2612.11656), [code](https://github.com/joshmiao/UniWAVE) and [pretrained models](https://huggingface.co/joshmiao/UniWAVE). Check them out!
 
 <a id="release-checklist"></a>
 ## ✅ Release Checklist
@@ -270,13 +270,14 @@ We thank the teams behind [Wan2.2](https://github.com/Wan-Video/Wan2.2), [Fast-W
 If you find UniWAVE useful in your research, please cite:
 
 ```bibtex
-@misc{miao2026uniwave,
-  title  = {UniWAVE: Unifying World as Video for Embodied Intelligence},
-  author = {Yikun Miao and Hongrui Yin and Zhiming Liu and Teng Xi and
-            Xiaoyi Pang and Quanxin Shou and Ziyu Wang and Bohai Gu and
-            Haodong Wang and Guoxin Zhang and Pengfei Wan and Song Guo},
-  year   = {2026},
-  url    = {https://joshmiao.github.io/UniWAVE/}
+@misc{miao2026uniwaveunifyingworldvideo,
+      title={UniWAVE: Unifying World as Video for Embodied Intelligence},
+      author={Yikun Miao and Hongrui Yin and Zhiming Liu and Teng Xi and Xiaoyi Pang and Quanxin Shou and Ziyu Wang and Bohai Gu and Haodong Wang and Guoxin Zhang and Pengfei Wan and Song Guo},
+      year={2026},
+      eprint={2612.11656},
+      archivePrefix={arXiv},
+      primaryClass={cs.RO},
+      url={https://arxiv.org/abs/2612.11656},
 }
 ```
 

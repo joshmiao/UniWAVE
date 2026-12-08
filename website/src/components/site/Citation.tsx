@@ -2,11 +2,14 @@ import { useState } from "react";
 import { Check, Copy } from "lucide-react";
 import { ResourceLinks } from "../shared/ResourceLinks";
 
-const bibtex = `@misc{miao2026uniwave,
-  title = {UniWAVE: Unifying World as Video for Embodied Intelligence},
-  author = {Yikun Miao and Hongrui Yin and Zhiming Liu and Teng Xi and Xiaoyi Pang and Quanxin Shou and Ziyu Wang and Bohai Gu and Haodong Wang and Guoxin Zhang and Pengfei Wan and Song Guo},
-  year = {2026},
-  url = {https://joshmiao.github.io/UniWAVE}
+const bibtex = `@misc{miao2026uniwaveunifyingworldvideo,
+      title={UniWAVE: Unifying World as Video for Embodied Intelligence},
+      author={Yikun Miao and Hongrui Yin and Zhiming Liu and Teng Xi and Xiaoyi Pang and Quanxin Shou and Ziyu Wang and Bohai Gu and Haodong Wang and Guoxin Zhang and Pengfei Wan and Song Guo},
+      year={2026},
+      eprint={2612.11656},
+      archivePrefix={arXiv},
+      primaryClass={cs.RO},
+      url={https://arxiv.org/abs/2612.11656},
 }`;
 export default function Citation() {
   const [copied, setCopied] = useState(false);

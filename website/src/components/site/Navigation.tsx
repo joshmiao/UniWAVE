@@ -1,7 +1,6 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import { FileText, Menu, X, ChevronUp, Palette } from "lucide-react";
 import { chapters, chapterGroups } from "../../data/navigation";
-import { asset } from "../../lib/assets";
 import { WaveMark } from "../shared/WaveMark";
 import { LiquidGlassFilter } from "../shared/LiquidGlass";
 
@@ -274,7 +273,7 @@ export default function Navigation() {
         </nav>
         <a
           className="nav-paper"
-          href={asset("/paper/UniWAVE.pdf")}
+          href="https://arxiv.org/pdf/2612.11656"
           target="_blank"
           rel="noreferrer"
         >

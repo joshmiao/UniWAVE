@@ -13,7 +13,7 @@ export function ResourceLinks({
     <div className="resource-links">
       <a
         className="resource-link resource-paper"
-        href={asset("/paper/UniWAVE.pdf")}
+        href="https://arxiv.org/pdf/2612.11656"
         target="_blank"
         rel="noreferrer"
       >
